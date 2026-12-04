@@ -1,0 +1,13 @@
+{
+  "name": "TS Shop รับซ่อมมือถือ",
+  "short_name": "TS Shop",
+  "description": "เช็กคิวและสถานะงานซ่อมมือถือออนไลน์",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f8f4fe",
+  "theme_color": "#7c2ae8",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
