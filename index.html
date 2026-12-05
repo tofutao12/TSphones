@@ -138,7 +138,7 @@ section[hidden]{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
 @media (prefers-reduced-motion:reduce){.ring .v{transition:none}.steps li.now i{animation:none}}
 
-/* ===== v3: คมชัด ไม่ฟุ้ง + ปุ่มแท็กอาการ + ยืดหยุ่นทุกหน้าจอ ===== */
+/* ===== v3: คมชัด ไม่ฟุ้ง + ปุ่มแท็กอาการ + กล่องสถานะลูกค้า + ยืดหยุ่นทุกหน้าจอ ===== */
 .card,.tile,.stat,.item,.opt,.how div,.est,.ann,.q,details,.thumb{border-radius:8px}
 .hero{border-radius:10px;color:#DCEBFF;border:1px solid var(--line)}
 .btn,.btn2,input,select,textarea,.cta button,nav button,.chip{border-radius:6px}
@@ -159,7 +159,22 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 .ck input{display:none}
 .ck:has(input:checked){background:var(--brand);border-color:var(--brandT);color:var(--on);font-weight:600}
 
-.hero-side{display:none}
+/* กล่องสถานะงานของลูกค้า (กะทัดรัด พอดีทั้งมือถือและคอม) */
+.hero-side{margin-top:16px;cursor:pointer;width:100%}
+.hero-side[hidden]{display:none !important}
+.hs-label{font-size:12px;color:#8FA3C7;margin-bottom:6px;letter-spacing:.2px;display:flex;justify-content:space-between;align-items:center}
+.hs-card{background:#0A1430;border:1px solid #1C2C56;border-radius:10px;padding:14px 16px;color:#DCEBFF;transition:border-color .15s}
+.hero-side:hover .hs-card{border-color:#FF5C7A}
+.hs-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.hs-code{font-family:"Mitr","Prompt",sans-serif;font-size:22px;line-height:1.1}
+.hs-model{font-size:13px;color:#8FA3C7;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hs-q{margin:6px 0 10px;color:#FF5C7A;font-weight:600;font-size:14px}
+.hs-steps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:5px 12px}
+.hs-steps li{display:flex;gap:6px;align-items:center;padding:1px 0;color:#8FA3C7;font-size:12.5px}
+.hs-steps li:before{content:"";width:9px;height:9px;border-radius:50%;border:2px solid #1C2C56;flex:none}
+.hs-steps li.d{color:#DCEBFF}.hs-steps li.d:before{background:#FF5C7A;border-color:#FF5C7A}
+.hs-steps li.n{color:#DCEBFF;font-weight:600}.hs-steps li.n:before{border-color:#FF5C7A}
+
 #t-repair{max-width:640px;margin:0 auto}
 @media (min-width:720px){
   main{max-width:1240px;width:min(94vw,1240px);padding:84px 0 48px}
@@ -177,9 +192,11 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
   footer{margin-top:32px}
 }
 @media (min-width:960px){
-  .hero{display:grid;grid-template-columns:1.25fr .85fr;column-gap:clamp(24px,3.5vw,48px);align-items:center}
-  .hero>*{grid-column:1}
-  .hero .hero-side{display:block;grid-column:2;grid-row:1/span 6}
+  .hero:has(.hero-side:not([hidden])){display:grid;grid-template-columns:1fr minmax(260px,330px);column-gap:clamp(24px,3.5vw,44px);align-items:center}
+  .hero:has(.hero-side:not([hidden]))>*{grid-column:1}
+  .hero .hero-side{margin-top:0;grid-column:2;grid-row:1/span 6;align-self:center}
+  .hs-steps{display:block}
+  .hs-steps li{padding:3px 0;font-size:13.5px}
   #t-home:not([hidden]),#t-fix:not([hidden]),#t-info:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;align-items:start}
   #t-home>*{margin-bottom:0}
   #t-home>.hero,#t-home>.stats,#t-home>.tiles{grid-column:1/-1}
@@ -194,15 +211,6 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
   #t-info>*{margin-bottom:0}
   #t-info>.contactCard{order:1}#t-info>.faqCard{order:2}#t-info>.sec{order:3;grid-column:1/-1;margin:12px 2px 0}
   #t-info>.revFull{order:4}#t-info>.writeCard{order:5}
-  .hs-label{font-size:12px;color:#8FA3C7;margin-bottom:8px;letter-spacing:.3px}
-  .hs-card{background:#0A1430;border:1px solid #1C2C56;border-radius:10px;padding:18px;color:#DCEBFF}
-  .hs-code{font-family:"Mitr","Prompt",sans-serif;font-size:28px;line-height:1.1}
-  .hs-q{margin:4px 0 12px;color:#FF5C7A;font-weight:600}
-  .hs-steps{list-style:none;margin:0;padding:0}
-  .hs-steps li{display:flex;gap:10px;align-items:center;padding:5px 0;color:#8FA3C7;font-size:14px}
-  .hs-steps li:before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #1C2C56;flex:none}
-  .hs-steps li.d{color:#DCEBFF}.hs-steps li.d:before{background:#FF5C7A;border-color:#FF5C7A}
-  .hs-steps li.n{color:#DCEBFF;font-weight:600}.hs-steps li.n:before{border-color:#FF5C7A}
 }
 </style>
 </head>
@@ -216,7 +224,7 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
     <h1 id="heroT">ร้านซ่อมมือถือ<br>กบินทร์บุรี</h1>
     <p id="heroS">แถวหนองอนามัย ปากซอย 3<br>เปลี่ยนจอด่วน 2–3 ชั่วโมง ถ้ามีอะไหล่ · เช็กคิวออนไลน์ได้</p>
     <div class="cta"><button class="p" data-go="repair">เช็กคิวซ่อม</button><button class="s" data-go="fix">ประเมินราคาซ่อม</button></div>
-    <div class="hero-side" aria-hidden="true"><div class="hs-label">ตัวอย่างหน้าสถานะที่ลูกค้าเห็น</div><div class="hs-card"><div class="hs-code">R-1045</div><div class="hs-q">อีก 3 คิวถึงคุณ</div><ul class="hs-steps"><li class="d">รับเครื่อง</li><li class="n">ตรวจเช็ก</li><li>กำลังซ่อม</li><li>ซ่อมเสร็จ</li></ul></div></div>
+    <div class="hero-side" id="heroSide" hidden role="button" tabindex="0" aria-label="ดูรายละเอียดสถานะงานซ่อมของคุณ"></div>
   </div>
   <div class="stats">
     <div class="stat"><strong id="statjobs">30+</strong><span id="st1l">เครื่องที่ซ่อมแล้ว</span></div>
@@ -333,8 +341,7 @@ var LINE_ID = "@965migqu";
 var LINE_URL = "https://lin.ee/tGyivE4";
 var SHOP = {phone:"090-931-7485",hours:"ทุกวัน 07:00–20:00",address:"297 ม.1 หนองอานามัย ต.นนทรี อ.กบินทร์บุรี จ.ปราจีนบุรี 25110",map:"",jobs:"30+",ann:"ฟรีฟิล์มกระจกเมื่อเปลี่ยนจอทุกรุ่น"};
 var MIN_PER_JOB = 45;
-// รายการสถานะงานซ่อม (เพิ่ม/ลด/แก้ได้ตรงนี้ หรือใส่คีย์ status_steps ในแท็บ Settings คั่นด้วยเครื่องหมายจุลภาค ,)
-var STEPS = ["จองคิว","รับเครื่อง","ตรวจเช็ก","รออนุมัติราคา","มัดจำก่อน","รออะไหล่","กำลังซ่อม","ซ่อมเสร็จ","รับเครื่องแล้ว"];
+var STEPS = ["จองคิว","มัดจำ","รออะไหล่","รับเครื่อง","กำลังซ่อม","ซ่อมเสร็จ","รับเครื่องแล้ว"];
 var FINISHED = STEPS.indexOf("ซ่อมเสร็จ");
 var TONES = [["#ff8ac4","#3b0f8f"],["#b78bff","#1d0b52"],["#ffb86b","#7a1fa8"],["#7de3c0","#0b3b52"]];
 var PRICES = [["เปลี่ยนแบตเตอรี่",[990,790,590],"ภายใน 1 ชั่วโมง",0],["เปลี่ยนจอ",[3200,2500,1500],"2–3 ชั่วโมง ถ้ามีอะไหล่ · 2–4 วัน ถ้ารออะไหล่",500],["เปลี่ยนพอร์ตชาร์จ",[750,650,450],"1–2 ชั่วโมง",0],["ลงซอฟต์แวร์/กู้ข้อมูล",[300,300,300],"ภายในวัน",0],["เปลี่ยนกล้อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["เปลี่ยนลำโพง/ไมค์",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ตกน้ำ/ล้างเครื่อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ปุ่มกดเสีย (เปิดปิด/เพิ่มลดเสียง)",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0]];
@@ -344,7 +351,7 @@ var DATA = {
     {job:"R-1041",phone4:"1111",model:"Galaxy A54",issue:"เปลี่ยนแบตเตอรี่",status:"ซ่อมเสร็จ",queue:1,price:790},
     {job:"R-1042",phone4:"2222",model:"iPhone 12",issue:"เปลี่ยนจอ",status:"กำลังซ่อม",queue:2,price:3200},
     {job:"R-1043",phone4:"3333",model:"OPPO Reno8",issue:"เปลี่ยนพอร์ตชาร์จ",status:"รออะไหล่",queue:3,price:450},
-    {job:"R-1044",phone4:"4444",model:"Redmi Note 12",issue:"ลำโพงเบา",status:"ตรวจเช็ก",queue:4,price:0},
+    {job:"R-1044",phone4:"4444",model:"Redmi Note 12",issue:"ลำโพงเบา",status:"รับเครื่อง",queue:4,price:0},
     {job:"R-1045",phone4:"5678",model:"iPhone 13",issue:"เปลี่ยนจอ",status:"รับเครื่อง",queue:5,price:0},
     {job:"R-1046",phone4:"9012",model:"iPhone 14",issue:"เปลี่ยนจอ",status:"จองคิว",queue:6,price:0,deposit:500,paid:false,appt:"2026-12-05"}
   ],
@@ -449,6 +456,32 @@ function go(t){
   window.scrollTo(0,0);
 }
 
+// อัปเดตกล่องสถานะงานของลูกค้าบนหน้าแรก (ซ่อนเมื่อได้รับเครื่องแล้วหรือยกเลิก)
+function updateHeroSide(me){
+  var el=$("heroSide");
+  if(!me || me.status==="รับเครื่องแล้ว" || me.status==="ยกเลิก"){el.hidden=true;return}
+  var qText="", stepsHtml="";
+  if(me.locked){
+    qText="รอชำระมัดจำเพื่อยืนยันคิว";
+  } else {
+    var idx=STEPS.indexOf(me.status), waiting=idx<FINISHED, ahead=Number(me.ahead)||0;
+    if(idx<0){
+      qText="สถานะ: "+me.status;
+    } else {
+      qText=!waiting?"ซ่อมเสร็จแล้ว · มารับเครื่องได้ ✓":(ahead===0?"ถึงคิวคุณแล้ว":"อีก "+ahead+" คิวถึงคุณ");
+      var off=idx>0?1:0;
+      stepsHtml='<ul class="hs-steps">'+STEPS.slice(off).map(function(n,i){
+        var j=i+off;
+        return '<li class="'+(j<idx?'d':j===idx?'n':'')+'">'+esc(n)+'</li>';
+      }).join("")+'</ul>';
+    }
+  }
+  el.innerHTML='<div class="hs-label"><span>งานซ่อมของคุณ</span><span>ดูรายละเอียด →</span></div><div class="hs-card"><div class="hs-head"><div class="hs-code">'+esc(me.job)+'</div><div class="hs-model">'+esc(me.model)+'</div></div><div class="hs-q">'+esc(qText)+'</div>'+stepsHtml+'</div>';
+  el.hidden=false;
+}
+$("heroSide").addEventListener("click",function(){go("repair")});
+$("heroSide").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")go("repair")});
+
 function showRepair(){
   var job=$("job").value.trim().toUpperCase(), p4=$("ph").value.trim();
   $("err").textContent=""; $("result").innerHTML="";
@@ -456,6 +489,7 @@ function showRepair(){
   findJob(job,p4,function(me){
     if(!me){$("err").textContent="ไม่พบงานนี้ ตรวจเลขงานและเบอร์ 4 ตัวท้ายอีกครั้ง"; return}
     try{localStorage.setItem("ahtao_job",JSON.stringify({j:job,p:p4}))}catch(e){}
+    updateHeroSide(me);
     if(me.locked){
       $("result").innerHTML='<div class="q" style="display:block;text-align:center"><p>รหัสงานของคุณ</p><div style="font-family:Mitr,Prompt,sans-serif;font-size:36px;line-height:1.15">'+esc(me.job)+'</div><p>รอชำระมัดจำเพื่อยืนยันคิว</p></div><div class="card"><h2>'+esc(me.model)+'</h2><div class="sub">'+esc(me.issue)+(me.appt?' · นัด '+esc(me.appt):'')+'</div><div class="hint">ร้านจะเปิดคิวและสถานะให้หลังตรวจสอบยอดมัดจำ ชำระแล้วรอสักครู่ จากนั้นกดดูสถานะอีกครั้ง</div></div>'+depositHTML(me.job,me.deposit,"s");
       wireDeposit(me.job,me.deposit,"s"); return;
@@ -626,6 +660,7 @@ function showBooked(r){
   h+='<button class="btn" id="bkgo" style="margin-top:0">ดูสถานะงานของฉัน</button>';
   $("bkform").hidden=true; $("bkdone").innerHTML=h; $("bkdone").hidden=false;
   try{localStorage.setItem("ahtao_job",JSON.stringify({j:r.job,p:r.phone4}))}catch(e){}
+  updateHeroSide({job:r.job,model:$("bkmodel").value.trim(),status:"จองคิว",ahead:r.ahead,locked:r.locked});
   if(window.QRCode){try{new QRCode($("bkqr"),{text:link,width:176,height:176,correctLevel:QRCode.CorrectLevel.M})}catch(e){$("bkqr").style.display="none"}} else {$("bkqr").style.display="none"}
   if(dep>0) wireDeposit(r.job,dep,"b");
   $("bkgo").addEventListener("click",function(){$("job").value=r.job;$("ph").value=r.phone4;go("repair");showRepair()});
