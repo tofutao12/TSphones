@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>TS Shop – รับซ่อมมือถือ เช็กคิวออนไลน์</title>
 <meta name="description" content="TS Shop ร้านซ่อมมือถือ กบินทร์บุรี แถวหนองอนามัย ปากซอย 3 เช็กคิวซ่อมออนไลน์ได้">
-<meta name="theme-color" content="#7c2ae8">
+<meta name="theme-color" content="#060D20">
 <link rel="canonical" href="https://ts-shop.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS Shop">
 <meta property="og:locale" content="th_TH">
 <meta property="og:title" content="TS Shop – รับซ่อมมือถือ กบินทร์บุรี">
-<meta property="og:description" content="แถวหนองอนามัย ปากซอย 3 · เช็กคิวซ่อมออนไลน์ได้ ไม่ต้องโทรถาม">
+<meta property="og:description" content="หนองอนามัย ปากซอย 3 · เช็กคิวซ่อมออนไลน์ได้ ไม่ต้องโทรถาม">
 <meta property="og:url" content="https://ts-shop.pages.dev/">
 <meta property="og:image" content="https://ts-shop.pages.dev/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -26,10 +26,10 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Mitr:wght@400;500&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f8f4fe;--bg2:#efe5fc;--card:#ffffff;--ink:#1b1035;--mute:#6d5e92;--line:#e5daf6;--brand:#7c2ae8;--brand2:#ff4f9a;--on:#ffffff;--glow:rgba(124,42,232,.22);--hero:#5b21b6;
+:root{--bg:#DCEBFF;--bg2:#C8DCF7;--card:#F6FAFF;--ink:#060D20;--mute:#46567A;--line:#AFC6E8;--brand:#FF5C7A;--brandT:#C62A4C;--brand2:#FF5C7A;--on:#060D20;--glow:rgba(255,92,122,.25);--hero:#060D20;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0819;--bg2:#1b1035;--card:#160d2d;--ink:#f4edff;--mute:#b6a6db;--line:#2e1e58;--brand:#ab78ff;--brand2:#ff7ab8;--on:#1b0a3a;--glow:rgba(171,120,255,.3);--hero:#4c1d95}}
-:root[data-theme="dark"]{--bg:#0e0819;--bg2:#1b1035;--card:#160d2d;--ink:#f4edff;--mute:#b6a6db;--line:#2e1e58;--brand:#ab78ff;--brand2:#ff7ab8;--on:#1b0a3a;--glow:rgba(171,120,255,.3);--hero:#4c1d95}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#060D20;--bg2:#0E1A38;--card:#0A1430;--ink:#DCEBFF;--mute:#8FA3C7;--line:#1C2C56;--brand:#FF5C7A;--brandT:#FF5C7A;--brand2:#FF5C7A;--on:#060D20;--glow:rgba(255,92,122,.3);--hero:#0E1A38}}
+:root[data-theme="dark"]{--bg:#060D20;--bg2:#0E1A38;--card:#0A1430;--ink:#DCEBFF;--mute:#8FA3C7;--line:#1C2C56;--brand:#FF5C7A;--brandT:#FF5C7A;--brand2:#FF5C7A;--on:#060D20;--glow:rgba(255,92,122,.3);--hero:#0E1A38}
 *{box-sizing:border-box}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Prompt","Noto Sans Thai",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -50,7 +50,7 @@ h1,h2,h3{font-family:"Mitr","Prompt",sans-serif;font-weight:500}
 .cta .p{background:#fff;color:#2a0a6b}.cta .s{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
-.stat strong{display:block;font-size:20px;font-weight:700;color:var(--brand)}.stat span{font-size:12px;color:var(--mute)}
+.stat strong{display:block;font-size:20px;font-weight:700;color:var(--brandT)}.stat span{font-size:12px;color:var(--mute)}
 
 /* cards & forms */
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin-bottom:14px}
@@ -72,22 +72,22 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);
 .steps{list-style:none;padding:0;margin:4px 0 0}
 .steps li{display:flex;gap:12px;align-items:center;padding:7px 0;color:var(--mute);font-size:15px}
 .steps i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line);flex:none}
-.steps li.done{color:var(--ink)}.steps li.done i{background:var(--brand);border-color:var(--brand)}
-.steps li.now{color:var(--ink);font-weight:600}.steps li.now i{border-color:var(--brand);background:var(--brand2);animation:pulse 1.6s infinite}
+.steps li.done{color:var(--ink)}.steps li.done i{background:var(--brand);border-color:var(--brandT)}
+.steps li.now{color:var(--ink);font-weight:600}.steps li.now i{border-color:var(--brandT);background:var(--brand2);animation:pulse 1.6s infinite}
 @keyframes pulse{0%{box-shadow:0 0 0 0 var(--glow)}100%{box-shadow:0 0 0 10px transparent}}
 .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--line)}
 .row:first-child{border-top:0}
-.price{font-weight:700;color:var(--brand);white-space:nowrap}
+.price{font-weight:700;color:var(--brandT);white-space:nowrap}
 
 /* shop */
 .chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
 .chip{padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:500 14px "Prompt",sans-serif;white-space:nowrap}
-.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:var(--on)}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brandT);color:var(--on)}
 .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .thumb{width:78px;height:110px;flex:none;border-radius:10px;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
 .thumb:before{content:"";position:absolute;top:6px;left:50%;width:22px;height:5px;margin-left:-11px;border-radius:9px;background:rgba(0,0,0,.5)}
 .item h3{margin:0;font-size:16px;font-weight:600}
-.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--bg2);color:var(--brand);margin:6px 4px 0 0}
+.tag{display:inline-block;font-size:12px;padding:2px 10px;border-radius:99px;background:var(--bg2);color:var(--brandT);margin:6px 4px 0 0}
 .tag.low{background:#fff1e0;color:#b45309}.tag.out{background:transparent;border:1px solid var(--mute);color:var(--mute)}
 .item .price{font-size:19px;margin-top:6px;display:block}
 .item a{display:inline-block;margin-top:8px;padding:8px 14px;border-radius:12px;background:#06c755;color:#fff;font-size:13px;font-weight:600;text-decoration:none}
@@ -98,45 +98,107 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);
 textarea{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 textarea:focus{outline:2px solid var(--brand);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.btn2{padding:13px;border:1.5px solid var(--brand);border-radius:10px;color:var(--brand);font:600 15px "Prompt",sans-serif;text-align:center;text-decoration:none}
+.btn2{padding:13px;border:1.5px solid var(--brand);border-radius:10px;color:var(--brandT);font:600 15px "Prompt",sans-serif;text-align:center;text-decoration:none}
 .btn[hidden]{display:none}
-.chips2{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 0 38px}
+.chips2{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .opt{border:1px solid var(--line);border-radius:10px;padding:12px}
-.opt b{display:block;font-family:"Mitr","Prompt",sans-serif;font-weight:500;font-size:19px;color:var(--brand)}
+.opt b{display:block;font-family:"Mitr","Prompt",sans-serif;font-weight:500;font-size:19px;color:var(--brandT)}
 .opt span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--mute)}
 .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
 .tile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Prompt",sans-serif;text-align:left}
-.tile svg{width:26px;height:26px;stroke:var(--brand);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
+.tile svg{width:26px;height:26px;stroke:var(--brandT);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
 .tile small{font-weight:400;color:var(--mute);font-size:12px}
 .open{position:relative;display:inline-block;margin:0;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12px}
 .how{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .how div{background:var(--bg2);border-radius:10px;padding:12px;font-size:14px;line-height:1.45}
 .how b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on);margin-bottom:6px;font-size:13px}
 .find{display:flex;gap:8px;margin-bottom:12px}.find input{flex:2}.find select{flex:1.3}
-.link{background:none;border:0;color:var(--brand);font:600 14px "Prompt",sans-serif;padding:10px 0 0}
+.link{background:none;border:0;color:var(--brandT);font:600 14px "Prompt",sans-serif;padding:10px 0 0}
 .sec{font-size:13px;font-weight:600;color:var(--mute);margin:18px 2px 8px;letter-spacing:.3px}
 .logo{width:30px;height:30px;flex:none}
 .tag2{position:relative;font-size:12px;opacity:.78;margin:2px 0 0 38px}
 .mb{display:flex;align-items:center;gap:8px;margin:16px 2px 12px;font-weight:700}
 .mb svg,footer svg{width:28px;height:28px;flex:none}
 footer svg{display:block;margin:0 auto 6px}
-.ann{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--bg2);color:var(--brand);font-size:14px;font-weight:500;text-align:center}
+.ann{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--bg2);color:var(--brandT);font-size:14px;font-weight:500;text-align:center}
 .ann[hidden]{display:none}
 select{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 .est{margin-top:14px;padding:14px;border-radius:10px;background:var(--bg2);font-size:15px}.est .price{font-size:22px}
 details{border-top:1px solid var(--line);padding:12px 0}details:first-of-type{border-top:0}
 summary{font-weight:500;cursor:pointer}details p{margin:8px 0 0;color:var(--mute);font-size:14px}
-.verified{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--bg2);color:var(--brand);margin-left:6px}
+.verified{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--bg2);color:var(--brandT);margin-left:6px}
 
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:0;border-radius:10px;background:none;color:var(--mute);font:500 12px "Prompt",sans-serif}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-selected="true"]{color:var(--brand);background:var(--bg2)}
+nav button[aria-selected="true"]{color:var(--brandT);background:var(--bg2)}
 section[hidden]{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
 @media (prefers-reduced-motion:reduce){.ring .v{transition:none}.steps li.now i{animation:none}}
+
+/* ===== v3: คมชัด ไม่ฟุ้ง + รองรับมือถือ/แท็บเล็ต/เดสก์ท็อป ===== */
+.card,.tile,.stat,.item,.opt,.how div,.est,.ann,.q,details,.thumb{border-radius:8px}
+.hero{border-radius:10px;color:#DCEBFF;border:1px solid var(--line)}
+.btn,.btn2,input,select,textarea,.cta button,nav button,.chip{border-radius:6px}
+.btn{background:var(--brand);color:var(--on)}
+.cta .p{background:var(--brand);color:#060D20}
+.cta .s{background:transparent;color:#DCEBFF;border:1.5px solid #DCEBFF}
+.hero p{opacity:1;color:#B9CDEB}
+.open{background:rgba(220,235,255,.12);color:#DCEBFF;border-radius:6px}
+.q{color:#DCEBFF}
+.ring .t{stroke:rgba(220,235,255,.2)}.ring .v{stroke:var(--brand)}
+.verified,.tag{border-radius:4px}
+.steps li.now i{background:var(--brand)}
+nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
+.chk{margin-top:2px}
+.ck{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
+.ck input{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:var(--brand)}
+.ck:has(input:checked){border-color:var(--brand);background:var(--bg2)}
+.hero-side{display:none}
+#t-repair{max-width:640px;margin:0 auto}
+@media (min-width:720px){
+  main{max-width:1080px;padding:84px 24px 48px}
+  nav{top:0;bottom:auto;justify-content:center;gap:6px;padding:10px 24px;border-top:0;border-bottom:1px solid var(--line)}
+  nav button{flex:0 0 auto;flex-direction:row;gap:8px;padding:10px 18px;font-size:15px}
+  nav button[aria-selected="true"]{background:var(--brand);color:var(--on)}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .tiles .tile:last-child:nth-child(odd){grid-column:auto}
+  .stats{gap:14px}.stat{padding:20px 12px}.stat strong{font-size:32px}.stat span{font-size:14px}
+  .hero{padding:34px 32px}.hero h1{font-size:44px}.hero p{font-size:17px}
+  .card{padding:22px}
+  #phones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .item{margin-bottom:0}
+  footer{margin-top:32px}
+}
+@media (min-width:960px){
+  .hero{display:grid;grid-template-columns:1.25fr .85fr;column-gap:40px;align-items:center}
+  .hero>*{grid-column:1}
+  .hero .hero-side{display:block;grid-column:2;grid-row:1/span 6}
+  #t-home{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #t-home>*{margin-bottom:0}
+  #t-home>.hero,#t-home>.stats,#t-home>.tiles{grid-column:1/-1}
+  #t-home>.stats{order:1}#t-home>.tiles{order:2}#t-home>#fastCard{order:3}#t-home>.howCard{order:4}#t-home>.revCard{order:5}#t-home>.two{order:6;grid-column:1/-1;max-width:420px;margin:0 auto}
+  #t-fix{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #t-fix>*{margin-bottom:0}
+  #t-fix>#bookWrap{grid-column:2;grid-row:1/span 2}
+  #t-fix>.estCard{grid-column:1}#t-fix>.priceCard{grid-column:1}
+  #bookWrap>.card{margin-bottom:16px}
+  #t-info{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #t-info>*{margin-bottom:0}
+  #t-info>.contactCard{order:1}#t-info>.faqCard{order:2}#t-info>.sec{order:3;grid-column:1/-1;margin:12px 2px 0}
+  #t-info>.revFull{order:4}#t-info>.writeCard{order:5}
+  .hs-label{font-size:12px;color:#8FA3C7;margin-bottom:8px;letter-spacing:.3px}
+  .hs-card{background:#0A1430;border:1px solid #1C2C56;border-radius:10px;padding:18px;color:#DCEBFF}
+  .hs-code{font-family:"Mitr","Prompt",sans-serif;font-size:28px;line-height:1.1}
+  .hs-q{margin:4px 0 12px;color:#FF5C7A;font-weight:600}
+  .hs-steps{list-style:none;margin:0;padding:0}
+  .hs-steps li{display:flex;gap:10px;align-items:center;padding:5px 0;color:#8FA3C7;font-size:14px}
+  .hs-steps li:before{content:"";width:12px;height:12px;border-radius:50%;border:2px solid #1C2C56;flex:none}
+  .hs-steps li.d{color:#DCEBFF}.hs-steps li.d:before{background:#FF5C7A;border-color:#FF5C7A}
+  .hs-steps li.n{color:#DCEBFF;font-weight:600}.hs-steps li.n:before{border-color:#FF5C7A}
+}
 </style>
 </head>
 <body>
@@ -149,6 +211,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
     <h1 id="heroT">ร้านซ่อมมือถือ<br>กบินทร์บุรี</h1>
     <p id="heroS">แถวหนองอนามัย ปากซอย 3<br>เปลี่ยนจอด่วน 2–3 ชั่วโมง ถ้ามีอะไหล่ · เช็กคิวออนไลน์ได้</p>
     <div class="cta"><button class="p" data-go="repair">เช็กคิวซ่อม</button><button class="s" data-go="fix">ประเมินราคาซ่อม</button></div>
+    <div class="hero-side" aria-hidden="true"><div class="hs-label">ตัวอย่างหน้าสถานะที่ลูกค้าเห็น</div><div class="hs-card"><div class="hs-code">R-1045</div><div class="hs-q">อีก 3 คิวถึงคุณ</div><ul class="hs-steps"><li class="d">รับเครื่อง</li><li class="n">ตรวจเช็ก</li><li>กำลังซ่อม</li><li>ซ่อมเสร็จ</li></ul></div></div>
   </div>
   <div class="stats">
     <div class="stat"><strong id="statjobs">30+</strong><span id="st1l">เครื่องที่ซ่อมแล้ว</span></div>
@@ -168,34 +231,41 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
     <button class="tile" data-go="info"><svg viewBox="0 0 24 24"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>ติดต่อร้าน<small>ที่อยู่ เวลา โทร ไลน์</small></button>
     <button class="tile" data-go="shop"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>มือถือขาย<small>ค้นหา เรียงตามราคา</small></button>
   </div>
-  <div class="card"><h2>ซ่อมง่ายใน 4 ขั้น</h2><div class="how">
+  <div class="card howCard"><h2>ซ่อมง่ายใน 4 ขั้น</h2><div class="how">
     <div><b>1</b><span id="hw1">นำเครื่องมาที่ร้านหรือนัดหมายล่วงหน้า</span></div>
     <div><b>2</b><span id="hw2">ตรวจเช็กและแจ้งราคาก่อนซ่อม</span></div>
     <div><b>3</b><span id="hw3">ซ่อมแล้วตรวจเช็กเครื่องก่อนส่งมอบ ดูคิวออนไลน์ได้</span></div>
     <div><b>4</b><span id="hw4">รับเครื่องพร้อมรับประกันงานซ่อม</span></div></div></div>
-  <div class="card"><h2>รีวิวจากลูกค้า</h2><div id="revprev"></div><button class="link" data-go="info">ดูรีวิวทั้งหมด →</button></div>
+  <div class="card revCard"><h2>รีวิวจากลูกค้า</h2><div id="revprev"></div><button class="link" data-go="info">ดูรีวิวทั้งหมด →</button></div>
   <div class="two"><a class="btn2" id="h-tel">โทรหาร้าน</a><a class="btn2" id="h-line" target="_blank" rel="noopener">ทักไลน์</a></div>
 </section>
 
 <section id="t-fix" hidden>
-  <div class="card"><h2>ประเมินราคาซ่อม</h2>
+  <div class="card estCard"><h2>ประเมินราคาซ่อม</h2>
     <label for="eb">ยี่ห้อ</label><select id="eb"><option value="0">iPhone</option><option value="1">Samsung</option><option value="2">OPPO / vivo / Xiaomi / อื่น ๆ</option></select>
-    <label for="ei">อาการ</label><select id="ei"></select>
+    <label>อาการที่ต้องซ่อม (เลือกได้หลายข้อ)</label><div class="chk" id="eiList"></div>
     <div class="est" id="est" role="status"></div></div>
-  <div class="card"><h2>ราคาซ่อมเบื้องต้น</h2><div id="prices"></div><div class="hint">ราคาจริงขึ้นกับรุ่นและอาการ ร้านจะแจ้งราคาก่อนซ่อมทุกครั้ง</div></div>
+  <div class="card priceCard"><h2>ราคาซ่อมเบื้องต้น</h2><div id="prices"></div><div class="hint">ราคาจริงขึ้นกับรุ่นและอาการ ร้านจะแจ้งราคาก่อนซ่อมทุกครั้ง</div></div>
+  <div id="bookWrap">
+  <div class="card" id="guideCard"><h2>วิธีจองคิว</h2><div class="how">
+    <div><b>1</b><span id="hg1">เลือกอาการที่ต้องซ่อม เลือกได้มากกว่า 1 อย่าง</span></div>
+    <div><b>2</b><span id="hg2">กรอกชื่อ เบอร์โทร และรุ่นมือถือ</span></div>
+    <div><b>3</b><span id="hg3">กดจองคิว ระบบให้รหัสงานทันที แคปหน้าจอเก็บไว้</span></div>
+    <div><b>4</b><span id="hg4">ถ้ามีมัดจำ สแกน QR จ่าย แล้วกดส่งสลิปทางไลน์ ร้านจะเปิดคิวให้</span></div></div></div>
   <div class="card"><h2>จองคิวซ่อม</h2>
     <p class="sub">จองแล้วได้รหัสงานและ QR ทันที ใช้เช็กคิวและสถานะได้เลย</p>
     <div id="bkform">
       <label for="bkname">ชื่อ</label><input id="bkname" autocomplete="name" placeholder="เช่น คุณสมชาย">
       <label for="bkphone">เบอร์โทร</label><input id="bkphone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="เช่น 0812345678">
       <label for="bkmodel">รุ่นมือถือ</label><input id="bkmodel" placeholder="เช่น iPhone 12">
-      <label for="bkissue">อาการ</label><select id="bkissue"></select>
+      <label>อาการที่ต้องซ่อม (เลือกได้หลายข้อ)</label><div class="chk" id="bkList"></div>
       <div class="est" id="bkdep" hidden></div>
       <label for="bkdate">วันที่สะดวกนำเครื่องมา</label><input id="bkdate" type="date">
       <button class="btn" id="bkbtn">จองคิว</button><div class="err" id="bkmsg" role="alert"></div>
-      <div class="hint">ไม่สะดวกจองในเว็บ? <a id="bk-line" target="_blank" rel="noopener" style="color:var(--brand)">ทักไลน์ร้าน</a></div>
+      <div class="hint">ไม่สะดวกจองในเว็บ? <a id="bk-line" target="_blank" rel="noopener" style="color:var(--brandT)">ทักไลน์ร้าน</a></div>
     </div>
     <div id="bkdone" hidden></div>
+  </div>
   </div>
 </section>
 
@@ -203,6 +273,7 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
   <div class="mb"><svg viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" rx="144" style="fill:var(--brand)"/><g fill="#fff"><rect x="88" y="118" width="336" height="58" rx="7"/><rect x="128" y="118" width="70" height="276" rx="7"/><path transform="matrix(0.12354 0 0 -0.12354 225.339 391.035)" d="M704 -24C1108 -24 1339 154 1339 466C1339 704 1194 836 852 899L732 921C577 949 510 987 510 1058C510 1133 592 1186 709 1186C833 1186 916 1122 926 1018H1308C1298 1330 1073 1514 701 1514C339 1514 92 1321 92 1038C92 817 248 664 536 609L684 581C852 549 928 507 928 435C928 357 840 304 709 304C558 304 463 375 457 496H64C64 161 291 -24 704 -24Z"/></g></svg><span id="bnmb">TS Shop</span></div>
   <div class="card">
     <h2>เช็กสถานะงานซ่อม</h2>
+    <p class="sub" id="guideCheck">ใส่รหัสงานที่ได้ตอนจอง (เช่น R-1047) กับเบอร์โทร 4 ตัวท้าย แล้วกดดูสถานะ</p>
     <label for="job">เลขงานซ่อม (อยู่บนใบรับเครื่อง)</label>
     <input id="job" placeholder="เช่น R-1045" autocapitalize="characters">
     <label for="ph">เบอร์โทร 4 ตัวท้าย</label>
@@ -221,22 +292,22 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
 </section>
 
 <section id="t-info" hidden>
-  <div class="card"><h2>ติดต่อร้าน</h2>
+  <div class="card contactCard"><h2>ติดต่อร้าน</h2>
     <div class="row"><span>เวลาเปิด</span><span id="c-hours"></span></div>
     <div class="row"><span>ที่อยู่</span><span id="c-addr" style="text-align:right"></span></div>
     <div class="two"><a class="btn2" id="c-tel">โทรหาร้าน</a><a class="btn2" id="c-line" target="_blank" rel="noopener">ทักไลน์</a></div>
     <a class="btn" id="c-map" target="_blank" rel="noopener" hidden>เปิดแผนที่</a>
   </div>
   <div class="sec">รีวิวและความเชื่อมั่น</div>
-  <div class="card"><h2>รีวิวจากลูกค้า</h2><div id="avg" class="sub"></div><div id="reviews"></div></div>
-  <div class="card"><h2>เขียนรีวิว</h2><p class="sub">สำหรับลูกค้าที่ซ่อมเสร็จแล้ว ใส่เลขงานและเบอร์ 4 ตัวท้ายเพื่อยืนยัน</p>
+  <div class="card revFull"><h2>รีวิวจากลูกค้า</h2><div id="avg" class="sub"></div><div id="reviews"></div></div>
+  <div class="card writeCard"><h2>เขียนรีวิว</h2><p class="sub">สำหรับลูกค้าที่ซ่อมเสร็จแล้ว ใส่เลขงานและเบอร์ 4 ตัวท้ายเพื่อยืนยัน</p>
     <div class="starpick" id="starpick" role="group" aria-label="ให้คะแนน"></div>
     <label for="rvname">ชื่อที่แสดง</label><input id="rvname" placeholder="เช่น คุณสมชาย">
     <label for="rvjob">เลขงานซ่อม</label><input id="rvjob" placeholder="เช่น R-1041" autocapitalize="characters">
     <label for="rvph">เบอร์โทร 4 ตัวท้าย</label><input id="rvph" inputmode="numeric" maxlength="4" placeholder="เช่น 1111">
     <label for="rvtext">รีวิวของคุณ</label><textarea id="rvtext" rows="3" placeholder="เล่าประสบการณ์สั้น ๆ"></textarea>
     <button class="btn" id="rvsend">ส่งรีวิว</button><div class="hint" id="rvmsg" role="status"></div></div>
-  <div class="card"><h2>คำถามที่พบบ่อย</h2>
+  <div class="card faqCard"><h2>คำถามที่พบบ่อย</h2>
     <div id="faq"></div>
   </div>
 </section>
@@ -261,7 +332,7 @@ var STEPS = ["จองคิว","รับเครื่อง","ตรวจ
 var FINISHED = 6; // ตั้งแต่ "ซ่อมเสร็จ" เป็นต้นไปไม่นับเป็นคิว
 var TONES = [["#ff8ac4","#3b0f8f"],["#b78bff","#1d0b52"],["#ffb86b","#7a1fa8"],["#7de3c0","#0b3b52"]];
 // ตารางราคากลาง: [งาน, [iPhone, Samsung, ยี่ห้ออื่น], เวลา] ใช้ร่วมกันทั้งตารางราคาและตัวประเมิน
-var PRICES = [["เปลี่ยนแบตเตอรี่",[990,790,590],"ภายใน 1 ชั่วโมง",0],["เปลี่ยนจอ",[3200,2500,1500],"2–3 ชั่วโมง ถ้ามีอะไหล่ · 2–4 วัน ถ้ารออะไหล่",500],["เปลี่ยนพอร์ตชาร์จ",[750,650,450],"1–2 ชั่วโมง",0],["ลงซอฟต์แวร์/กู้ข้อมูล",[300,300,300],"ภายในวัน",0]]; // [งาน,[iPhone,Samsung,อื่นๆ],เวลา,มัดจำ]
+var PRICES = [["เปลี่ยนแบตเตอรี่",[990,790,590],"ภายใน 1 ชั่วโมง",0],["เปลี่ยนจอ",[3200,2500,1500],"2–3 ชั่วโมง ถ้ามีอะไหล่ · 2–4 วัน ถ้ารออะไหล่",500],["เปลี่ยนพอร์ตชาร์จ",[750,650,450],"1–2 ชั่วโมง",0],["ลงซอฟต์แวร์/กู้ข้อมูล",[300,300,300],"ภายในวัน",0],["เปลี่ยนกล้อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["เปลี่ยนลำโพง/ไมค์",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ตกน้ำ/ล้างเครื่อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ปุ่มกดเสีย (เปิดปิด/เพิ่มลดเสียง)",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0]]; // [งาน,[iPhone,Samsung,อื่นๆ],เวลา,มัดจำ]
 
 var DATA = {
   repairs:[
@@ -288,7 +359,7 @@ var DATA = {
 var $ = function(id){return document.getElementById(id)};
 function baht(n){return Number(n).toLocaleString("th-TH")+" บาท"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var API_URL = ""; // ใส่ URL ของ Apps Script Web App (ลงท้าย /exec) ถ้าเว้นว่างจะแสดงข้อมูลตัวอย่าง
+var API_URL = "https://script.google.com/macros/s/AKfycbwwGJ0-RZh7qik-QV6gvxsgYu99VxZo7QXDyLT_xm_vR59JeDsO3cgnKIrDASzNM-fuCg/exec"; // ใส่ URL ของ Apps Script Web App (ลงท้าย /exec) ถ้าเว้นว่างจะแสดงข้อมูลตัวอย่าง
 var LIVE = !!API_URL;
 var WAR = "7–15";
 var BANK = {name:"ธนาคารกสิกรไทย (K PLUS)",acct:"196-1-93383-4",holder:"ธนพร เจิมเฟื่องฟู",wallet:"080-017-2584",qr:"00020101021129390016A000000677010111031500466600949860553037645802TH630427F9",note:"ส่งสลิปทางไลน์เพื่อยืนยันคิว"};
@@ -297,6 +368,8 @@ var SHOP_NAME = "TS Shop";
 var COPY = {};   // ข้อความจากแท็บ Settings (เว้นว่าง = ใช้ข้อความมาตรฐานในหน้า)
 var BUF = 25;    // % ส่วนต่างราคาสูงสุดของตัวประเมิน
 var LOCK = true; // งานมัดจำ: เปิดสถานะหลังชำระแล้วเท่านั้น
+var MULTI = 0;      // ส่วนลด % เมื่อเลือกหลายอาการ
+var DEPRULE = "max"; // คิดมัดจำหลายอาการ: max หรือ sum
 var QCOUNT = null; // จำนวนคิวที่รอ (มาจาก API)
 var SHOW_SHOP = false; // เปิดแท็บ "มือถือ" ได้ด้วย Settings → show_shop = TRUE
 var FAQ = [
@@ -340,9 +413,11 @@ function applyData(d){
   if(t.pay_qr_payload!==undefined) BANK.qr=String(t.pay_qr_payload);
   if(t.site_url) SITE_URL=String(t.site_url);
   if(t.shop_name) SHOP_NAME=String(t.shop_name);
+  if(t.multi_discount_pct!==undefined&&t.multi_discount_pct!=="") MULTI=Number(t.multi_discount_pct)||0;
+  if(t.deposit_rule!==undefined&&String(t.deposit_rule).trim()!=="") DEPRULE=String(t.deposit_rule).toLowerCase();
   if(t.price_buffer_pct!==undefined&&t.price_buffer_pct!=="") BUF=Number(t.price_buffer_pct)||0;
   if(t.lock_until_paid!==undefined) LOCK=String(t.lock_until_paid).toUpperCase()!=="FALSE";
-  ["hero_title","hero_sub","stat1_label","stat2_value","stat2_label","stat3_label","fast_show","fast_title","fast_a_time","fast_a_desc","fast_b_time","fast_b_desc","fast_note","step1","step2","step3","step4"].forEach(function(k){
+  ["hero_title","hero_sub","stat1_label","stat2_value","stat2_label","stat3_label","fast_show","fast_title","fast_a_time","fast_a_desc","fast_b_time","fast_b_desc","fast_note","step1","step2","step3","step4","guide1","guide2","guide3","guide4","guide_check"].forEach(function(k){
     if(t[k]!==undefined&&String(t[k]).trim()!=="") COPY[k]=String(t[k]);
   });
   if(t.min_per_job) MIN_PER_JOB=Number(t.min_per_job);
@@ -465,11 +540,22 @@ $("rvsend").addEventListener("click",function(){
   });
 });
 function est(){
-  var p=PRICES[$("ei").selectedIndex]; if(!p) return;
-  var lo=p[1][Number($("eb").value)], hi=Math.round(lo*(1+BUF/100)/10)*10;
-  $("est").innerHTML='ประมาณ <strong class="price">'+lo.toLocaleString("th-TH")+'–'+hi.toLocaleString("th-TH")+' บาท</strong><br><span class="hint">เวลาซ่อมโดยประมาณ '+p[2]+' · ราคาจริงแจ้งหลังตรวจเช็ก</span>';
+  var b=Number($("eb").value), sel=picked("eiList"), el=$("est");
+  if(!sel.length){el.innerHTML='<span class="hint">เลือกอาการอย่างน้อย 1 ข้อ เลือกได้หลายข้อ</span>';return}
+  var sum=0, rows=[], ask=[], times=[];
+  sel.forEach(function(i){
+    var p=PRICES[i], v=Number(p[1][b])||0;
+    if(v>0){sum+=v; rows.push('<div class="row"><span>'+esc(p[0])+'</span><span>'+baht(v)+'</span></div>')} else ask.push(esc(p[0]));
+    if(p[2]) times.push(esc(p[0])+': '+esc(p[2]));
+  });
+  var disc=sel.length>1?MULTI:0, lo=Math.round(sum*(1-disc/100)/10)*10, hi=Math.round(lo*(1+BUF/100)/10)*10, h=rows.join("");
+  if(sum>0) h+='<div class="row"><span><strong>รวมโดยประมาณ</strong>'+(disc>0?' (ลด '+disc+'%)':'')+'</span><span class="price">'+lo.toLocaleString("th-TH")+'–'+hi.toLocaleString("th-TH")+' บาท</span></div>';
+  if(ask.length) h+='<div class="hint">ร้านประเมินหลังตรวจเช็ก (ยังไม่รวมในราคา): '+ask.join(", ")+'</div>';
+  if(times.length) h+='<div class="hint">เวลาโดยประมาณ — '+times.join(" · ")+'</div>';
+  var dp=depositFor(sel); if(dp>0) h+='<div class="hint">ต้องมัดจำตอนจอง '+baht(dp)+'</div>';
+  el.innerHTML=h+'<div class="hint">ราคาจริงแจ้งหลังตรวจเช็ก</div>';
 }
-$("eb").addEventListener("change",est);$("ei").addEventListener("change",est);
+$("eb").addEventListener("change",est);
 $("q").addEventListener("input",renderShop);$("sortby").addEventListener("change",renderShop);
 function siteBase(){return (SITE_URL&&!/YOUR-SITE/i.test(SITE_URL))?SITE_URL.replace(/\/+$/,"")+"/":location.origin+location.pathname}
 function bankOk(){return BANK.acct&&!/x{3,}/i.test(BANK.acct)}
@@ -488,9 +574,16 @@ function payPayload(base,amt){
   var body=out.map(function(x){return x[0]+("0"+x[1].length).slice(-2)+x[1]}).join("")+"6304";
   return body+crc16(body);
 }
+function buildChecks(id,cb){
+  var el=$(id);
+  el.innerHTML=PRICES.map(function(p,i){return '<label class="ck"><input type="checkbox" value="'+i+'"><span>'+esc(p[0])+'</span></label>'}).join("");
+  el.onchange=cb;
+}
+function picked(id){return Array.prototype.map.call(document.querySelectorAll("#"+id+" input:checked"),function(x){return Number(x.value)})}
+function depositFor(sel){var d=0;sel.forEach(function(i){var v=Number(PRICES[i][3])||0;d=DEPRULE==="sum"?d+v:Math.max(d,v)});return d}
 function updateDep(){
-  var svc=PRICES[$("bkissue").selectedIndex], el=$("bkdep"), d=svc?Number(svc[3])||0:0;
-  if(d>0){el.hidden=false;el.innerHTML='งานนี้ต้องมัดจำ <strong class="price">'+baht(d)+'</strong> ตอนจองคิว (แสดงเลขบัญชีหลังจอง)'}else{el.hidden=true}
+  var el=$("bkdep"), d=depositFor(picked("bkList"));
+  if(d>0){el.hidden=false;el.innerHTML='อาการที่เลือกต้องมัดจำ <strong class="price">'+baht(d)+'</strong> ตอนจองคิว (แสดงเลขบัญชีหลังจอง)'}else{el.hidden=true}
 }
 function depositHTML(job,dep,sfx){
   var h='<div class="card" style="margin:0 0 12px"><h2>มัดจำ '+baht(dep)+'</h2>';
@@ -521,20 +614,20 @@ function showBooked(r){
   $("bkgo").addEventListener("click",function(){$("job").value=r.job;$("ph").value=r.phone4;go("repair");showRepair()});
   window.scrollTo(0,0);
 }
-$("bkissue").addEventListener("change",updateDep);
 $("bkbtn").addEventListener("click",function(){
-  var n=$("bkname").value.trim(), ph=$("bkphone").value.replace(/\D/g,""), m=$("bkmodel").value.trim(), svc=PRICES[$("bkissue").selectedIndex], d=$("bkdate").value, msg=$("bkmsg"), btn=$("bkbtn");
+  var n=$("bkname").value.trim(), ph=$("bkphone").value.replace(/\D/g,""), m=$("bkmodel").value.trim(), sel=picked("bkList"), d=$("bkdate").value, msg=$("bkmsg"), btn=$("bkbtn");
   if(!n||!m||ph.length<9||ph.length>10){msg.textContent="กรอกชื่อ เบอร์โทร (9–10 หลัก) และรุ่นมือถือให้ครบ";return}
+  if(!sel.length){msg.textContent="เลือกอาการอย่างน้อย 1 ข้อ";return}
   msg.textContent="";
-  var rec={action:"booking",name:n,phone:ph,model:m,issue:svc?svc[0]:"",date:d};
+  var names=sel.map(function(i){return PRICES[i][0]});
+  var rec={action:"booking",name:n,phone:ph,model:m,issues:names,date:d};
   btn.disabled=true; btn.textContent="กำลังจอง...";
   function fail(t){btn.disabled=false;btn.textContent="จองคิว";msg.textContent=t||"จองไม่สำเร็จ ลองใหม่อีกครั้ง หรือทักไลน์ร้าน"}
   if(LIVE){
     fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(rec)}).then(function(x){return x.json()}).then(function(r){if(r&&r.ok) showBooked(r); else fail(r&&r.msg)}).catch(function(){fail()});
   } else {
-    var act=DATA.repairs.filter(function(r){return holds(r)}).length;
-    var nj="R-"+(1047+Math.floor(Math.random()*40)), dp=svc?Number(svc[3])||0:0;
-    DATA.repairs.push({job:nj,phone4:ph.slice(-4),model:m,issue:svc?svc[0]:"",status:"จองคิว",queue:act+2,price:0,deposit:dp,paid:false,appt:d});
+    var act=DATA.repairs.filter(function(r){return holds(r)}).length, dp=depositFor(sel), nj="R-"+(1047+Math.floor(Math.random()*40));
+    DATA.repairs.push({job:nj,phone4:ph.slice(-4),model:m,issue:names.join(" + "),status:"จองคิว",queue:act+2,price:0,deposit:dp,paid:false,appt:d});
     showBooked({ok:true,job:nj,phone4:ph.slice(-4),queue:act+1,ahead:act,deposit:dp,locked:LOCK&&dp>0});
   }
 });
@@ -552,7 +645,8 @@ function applyCopy(){
   ml("heroT","hero_title"); ml("heroS","hero_sub");
   tx("st1l","stat1_label"); tx("st2v","stat2_value"); tx("st2l","stat2_label"); tx("st3l","stat3_label");
   tx("fastT","fast_title"); tx("fastAt","fast_a_time"); tx("fastAd","fast_a_desc"); tx("fastBt","fast_b_time"); tx("fastBd","fast_b_desc"); tx("fastN","fast_note");
-  for(var i=1;i<=4;i++) tx("hw"+i,"step"+i);
+  for(var i=1;i<=4;i++){ tx("hw"+i,"step"+i); tx("hg"+i,"guide"+i); }
+  tx("guideCheck","guide_check");
   if(String(COPY.fast_show||"TRUE").toUpperCase()==="FALSE") $("fastCard").hidden=true;
 }
 function applyShop(){
@@ -563,7 +657,7 @@ function applyShop(){
 function renderContact(){
   $("statjobs").textContent=SHOP.jobs;
   if(SHOP.ann){$("ann").textContent=SHOP.ann;$("ann").hidden=false}
-  $("ei").innerHTML=PRICES.map(function(p,i){return '<option value="'+i+'">'+p[0]+'</option>'}).join(""); est();
+  buildChecks("eiList",est); est();
   try{var sv=JSON.parse(localStorage.getItem("ahtao_job")||"null");if(sv){$("job").value=sv.j;$("ph").value=sv.p;showRepair()}}catch(e){}
   try{var qs=new URLSearchParams(location.search),dj=qs.get("job"),dp=qs.get("p");
     if(dj&&dp){$("job").value=dj;$("ph").value=dp;go("repair");showRepair();history.replaceState(null,"",location.pathname)}}catch(e){}
@@ -574,7 +668,7 @@ function renderContact(){
   if(SHOP.map){$("c-map").href=SHOP.map;$("c-map").hidden=false}
   $("statwar").textContent=WAR+" วัน";
   applyCopy(); applyShop(); openNow(); queueChip(); if(LIVE) $("demohint").hidden=true;
-  $("bkissue").innerHTML=PRICES.map(function(p,i){return '<option value="'+i+'">'+p[0]+'</option>'}).join(""); updateDep(); $("bk-line").href=LINE_URL;
+  buildChecks("bkList",updateDep); updateDep(); $("bk-line").href=LINE_URL;
   $("faq").innerHTML=FAQ.map(function(f){return '<details><summary>'+esc(f.question)+'</summary><p>'+esc(f.answer)+'</p></details>'}).join("");
   $("foot").textContent=SHOP_NAME+" · "+SHOP.hours+" · โทร "+SHOP.phone;
 }
