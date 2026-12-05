@@ -60,7 +60,13 @@ label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 input{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:10px;background:var(--brand);color:var(--on);font:600 16px "Prompt",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
+.btn:disabled{opacity:.55;cursor:not-allowed}
 .err{color:#e5484d;margin-top:10px;font-size:14px}
+
+/* consent & inline checkbox */
+.agree{display:flex;align-items:flex-start;gap:10px;margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--mute);cursor:pointer;user-select:none}
+.agree input{width:18px;height:18px;margin:2px 0 0;padding:0;flex:none;accent-color:var(--brand);cursor:pointer}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
 
 /* queue result */
 .q{display:flex;align-items:center;gap:18px;background:var(--hero);color:#fff;border-radius:14px;padding:20px;margin-bottom:14px}
@@ -164,7 +170,9 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 /* กล่องสถานะงานของลูกค้า */
 .hero-side{margin-top:16px;cursor:pointer;width:100%}
 .hero-side[hidden]{display:none !important}
-.hs-label{font-size:12px;color:#8FA3C7;margin-bottom:6px;letter-spacing:.2px;display:flex;justify-content:space-between;align-items:center}
+.hs-label{font-size:12px;color:#8FA3C7;margin-bottom:6px;letter-spacing:.2px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.hs-clear{background:none;border:0;color:#8FA3C7;font:500 12px "Prompt",sans-serif;padding:2px 6px;cursor:pointer;text-decoration:underline}
+.hs-clear:hover{color:#FF5C7A}
 .hs-card{background:#0A1430;border:1px solid #1C2C56;border-radius:10px;padding:14px 16px;color:#DCEBFF;transition:border-color .15s}
 .hero-side:hover .hs-card{border-color:#FF5C7A}
 .hs-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
@@ -270,12 +278,14 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
   <div class="card" id="bkCard"><h2>จองคิวซ่อม</h2>
     <p class="sub">จองแล้วได้รหัสงานและ QR ทันที ใช้เช็กคิวและสถานะได้เลย</p>
     <div id="bkform">
-      <label for="bkname">ชื่อ</label><input id="bkname" autocomplete="name" placeholder="เช่น คุณสมชาย">
+      <input class="hp" id="bkhp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label for="bkname">ชื่อ</label><input id="bkname" autocomplete="name" maxlength="60" placeholder="เช่น คุณสมชาย">
       <label for="bkphone">เบอร์โทร</label><input id="bkphone" type="tel" inputmode="numeric" maxlength="10" autocomplete="tel" placeholder="เช่น 0812345678">
-      <label for="bkmodel">รุ่นมือถือ</label><input id="bkmodel" placeholder="เช่น iPhone 12">
+      <label for="bkmodel">รุ่นมือถือ</label><input id="bkmodel" maxlength="60" placeholder="เช่น iPhone 12">
       <label>อาการที่ต้องซ่อม (เลือกได้หลายข้อ)</label><div class="chk" id="bkList"></div>
       <div class="est" id="bkdep" hidden></div>
       <label for="bkdate">วันที่สะดวกนำเครื่องมา</label><input id="bkdate" type="date">
+      <label class="agree"><input type="checkbox" id="bkagree"><span>ยินยอมให้ร้านเก็บชื่อและเบอร์โทรเพื่อใช้ติดต่อและแจ้งสถานะงานซ่อมเท่านั้น (ไม่เปิดเผยต่อบุคคลอื่น)</span></label>
       <button class="btn" id="bkbtn">จองคิว</button><div class="err" id="bkmsg" role="alert"></div>
       <div class="hint">ไม่สะดวกจองในเว็บ? <a id="bk-line" target="_blank" rel="noopener" style="color:var(--brandT)">ทักไลน์ร้าน</a></div>
     </div>
@@ -290,10 +300,12 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
     <h2>เช็กสถานะงานซ่อม</h2>
     <p class="sub" id="guideCheck">ใส่รหัสงานที่ได้ตอนจอง (เช่น R-1047) กับเบอร์โทร 4 ตัวท้าย แล้วกดดูสถานะ</p>
     <label for="job">เลขงานซ่อม (อยู่บนใบรับเครื่อง)</label>
-    <input id="job" placeholder="เช่น R-1045" autocapitalize="characters">
+    <input id="job" placeholder="เช่น R-1045" autocapitalize="characters" maxlength="20">
     <label for="ph">เบอร์โทร 4 ตัวท้าย</label>
     <input id="ph" inputmode="numeric" maxlength="4" placeholder="เช่น 5678">
+    <label class="agree"><input type="checkbox" id="remjob" checked><span>จำรหัสงานไว้ในเครื่องนี้ (เอาออกได้หากใช้เครื่องร่วมกับผู้อื่น)</span></label>
     <button class="btn" id="go">ดูสถานะ</button>
+    <button type="button" class="link" id="clrjob" hidden>ล้างรหัสที่จำไว้ / เช็กคิวอื่น</button>
     <div class="hint" id="demohint">ลองข้อมูลตัวอย่าง: R-1045 / 5678</div>
     <div class="err" id="err" role="alert"></div>
   </div>
@@ -316,11 +328,12 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
   <div class="sec">รีวิวและความเชื่อมั่น</div>
   <div class="card revFull"><h2>รีวิวจากลูกค้า</h2><div id="avg" class="sub"></div><div id="reviews"></div></div>
   <div class="card writeCard"><h2>เขียนรีวิว</h2><p class="sub">สำหรับลูกค้าที่ซ่อมเสร็จแล้ว ใส่เลขงานและเบอร์ 4 ตัวท้ายเพื่อยืนยัน</p>
+    <input class="hp" id="rvhp" name="email" tabindex="-1" autocomplete="off" aria-hidden="true">
     <div class="starpick" id="starpick" role="group" aria-label="ให้คะแนน"></div>
-    <label for="rvname">ชื่อที่แสดง</label><input id="rvname" placeholder="เช่น คุณสมชาย">
-    <label for="rvjob">เลขงานซ่อม</label><input id="rvjob" placeholder="เช่น R-1041" autocapitalize="characters">
+    <label for="rvname">ชื่อที่แสดง</label><input id="rvname" maxlength="40" placeholder="เช่น คุณสมชาย">
+    <label for="rvjob">เลขงานซ่อม</label><input id="rvjob" maxlength="20" placeholder="เช่น R-1041" autocapitalize="characters">
     <label for="rvph">เบอร์โทร 4 ตัวท้าย</label><input id="rvph" inputmode="numeric" maxlength="4" placeholder="เช่น 1111">
-    <label for="rvtext">รีวิวของคุณ</label><textarea id="rvtext" rows="3" placeholder="เล่าประสบการณ์สั้น ๆ"></textarea>
+    <label for="rvtext">รีวิวของคุณ</label><textarea id="rvtext" rows="3" maxlength="400" placeholder="เล่าประสบการณ์สั้น ๆ"></textarea>
     <button class="btn" id="rvsend">ส่งรีวิว</button><div class="hint" id="rvmsg" role="status"></div></div>
   <div class="card faqCard"><h2>คำถามที่พบบ่อย</h2>
     <div id="faq"></div>
@@ -339,6 +352,11 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 
 <script>
 // ===== ตั้งค่า =====
+var API_URL = "https://script.google.com/macros/s/AKfycbwwGJ0-RZh7qik-QV6gvxsgYu99VxZo7QXDyLT_xm_vR59JeDsO3cgnKIrDASzNM-fuCg/exec";
+var LIVE = !!API_URL;
+var PAGE_AT = Date.now();
+var BK_COOLDOWN_MS = 120000; // กันสแปมจองคิวซ้ำใน 2 นาที
+var RV_COOLDOWN_MS = 60000;  // กันสแปมส่งรีวิวซ้ำใน 1 นาที
 var LINE_ID = "@965migqu";
 var LINE_URL = "https://lin.ee/tGyivE4";
 var SHOP = {phone:"090-931-7485",hours:"ทุกวัน 07:00–20:00",address:"297 ม.1 หนองอานามัย ต.นนทรี อ.กบินทร์บุรี จ.ปราจีนบุรี 25110",map:"",jobs:"30+",ann:"ฟรีฟิล์มกระจกเมื่อเปลี่ยนจอทุกรุ่น"};
@@ -348,7 +366,8 @@ var FINISHED = STEPS.indexOf("ซ่อมเสร็จ");
 var TONES = [["#ff8ac4","#3b0f8f"],["#b78bff","#1d0b52"],["#ffb86b","#7a1fa8"],["#7de3c0","#0b3b52"]];
 var PRICES = [["เปลี่ยนแบตเตอรี่",[990,790,590],"ภายใน 1 ชั่วโมง",0],["เปลี่ยนจอ",[3200,2500,1500],"2–3 ชั่วโมง ถ้ามีอะไหล่ · 2–4 วัน ถ้ารออะไหล่",500],["เปลี่ยนพอร์ตชาร์จ",[750,650,450],"1–2 ชั่วโมง",0],["ลงซอฟต์แวร์/กู้ข้อมูล",[300,300,300],"ภายในวัน",0],["เปลี่ยนกล้อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["เปลี่ยนลำโพง/ไมค์",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ตกน้ำ/ล้างเครื่อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ปุ่มกดเสีย (เปิดปิด/เพิ่มลดเสียง)",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0]];
 
-var DATA = {
+// เมื่อเชื่อมชีตจริง (LIVE) จะไม่ใส่ข้อมูลตัวอย่าง เพื่อไม่ให้รีวิว/มือถือปลอมโผล่
+var DATA = LIVE ? {repairs:[],phones:[],reviews:[]} : {
   repairs:[
     {job:"R-1041",phone4:"1111",model:"Galaxy A54",issue:"เปลี่ยนแบตเตอรี่",status:"ซ่อมเสร็จ",queue:1,price:790},
     {job:"R-1042",phone4:"2222",model:"iPhone 12",issue:"เปลี่ยนจอ",status:"กำลังซ่อม",queue:2,price:3200},
@@ -359,29 +378,24 @@ var DATA = {
   ],
   phones:[
     {model:"iPhone 13 128GB",cond:"มือสอง",grade:"สภาพ A",price:14900,stock:2,warranty:"รับประกันร้าน 3 เดือน"},
-    {model:"Galaxy S23 256GB",cond:"มือหนึ่ง",grade:"ประกันศูนย์ 1 ปี",price:21900,stock:1,warranty:"กล่องครบ ใบเสร็จครบ"},
-    {model:"OPPO A78",cond:"มือหนึ่ง",grade:"ประกันศูนย์ 1 ปี",price:6990,stock:5,warranty:"พร้อมส่งทันที"},
-    {model:"iPhone 11 64GB",cond:"มือสอง",grade:"สภาพ B",price:8500,stock:0,warranty:"รับประกันร้าน 1 เดือน"}
+    {model:"Galaxy S23 256GB",cond:"มือหนึ่ง",grade:"ประกันศูนย์ 1 ปี",price:21900,stock:1,warranty:"กล่องครบ ใบเสร็จครบ"}
   ],
   reviews:[
-    {name:"คุณมานะ",stars:5,text:"เปลี่ยนจอเสร็จในวันเดียว ราคาตรงตามที่ตกลง",job:"R-1020"},
-    {name:"คุณสมศรี",stars:4,text:"ดูคิวในเว็บได้เลย ไม่ต้องโทรถาม สะดวกมาก",job:"R-1031"},
-    {name:"คุณปกรณ์",stars:5,text:"ราคาโปร่งใส แจ้งก่อนซ่อมทุกครั้ง ไม่บวกเพิ่ม",job:"R-1038"}
+    {name:"คุณมานะ",stars:5,text:"เปลี่ยนจอเสร็จในวันเดียว ราคาตรงตามที่ตกลง",job:"R-1020"}
   ]
 };
 
 var $ = function(id){return document.getElementById(id)};
 function baht(n){return Number(n).toLocaleString("th-TH")+" บาท"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-// แปลงลิงก์ Google Drive เป็นลิงก์รูปตรงอัตโนมัติ
+function safeHttp(u){u=String(u||"").trim();return /^https?:\/\//i.test(u)?u:""}
+// แปลงลิงก์ Google Drive เป็นลิงก์รูปตรงอัตโนมัติ (รับเฉพาะ http/https)
 function imgUrl(u){
-  u=String(u||"").trim();
+  u=safeHttp(u);
   if(!u) return "";
   var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
   return m?"https://lh3.googleusercontent.com/d/"+m[1]:u;
 }
-var API_URL = "https://script.google.com/macros/s/AKfycbwwGJ0-RZh7qik-QV6gvxsgYu99VxZo7QXDyLT_xm_vR59JeDsO3cgnKIrDASzNM-fuCg/exec";
-var LIVE = !!API_URL;
 var WAR = "7–15";
 var BANK = {name:"ธนาคารกสิกรไทย (K PLUS)",acct:"196-1-93383-4",holder:"ธนพร เจิมเฟื่องฟู",wallet:"080-017-2584",qr:"00020101021129390016A000000677010111031500466600949860553037645802TH630427F9",note:"ส่งสลิปทางไลน์เพื่อยืนยันคิว"};
 var SITE_URL = "";
@@ -415,17 +429,17 @@ function findJob(job,p4,cb){
 }
 function applyData(d){
   if(!d) return;
-  if(d.phones) DATA.phones=d.phones.filter(function(p){return p&&String(p.model||"").trim()!==""});
-  if(d.reviews) DATA.reviews=d.reviews;
+  if(Array.isArray(d.phones)) DATA.phones=d.phones.filter(function(p){return p&&String(p.model||"").trim()!==""});
+  if(Array.isArray(d.reviews)) DATA.reviews=d.reviews.filter(function(r){return r&&String(r.text||"").trim()!==""});
   var t=d.settings||{};
   if(t.phone) SHOP.phone=String(t.phone);
   if(t.hours) SHOP.hours=String(t.hours);
   if(t.address) SHOP.address=String(t.address);
-  if(t.map) SHOP.map=String(t.map);
+  if(t.map) SHOP.map=safeHttp(t.map);
   if(t.jobs_done) SHOP.jobs=String(t.jobs_done);
   if("announcement" in t) SHOP.ann=String(t.announcement||"");
   if(t.line_id) LINE_ID=String(t.line_id);
-  if(t.line_url) LINE_URL=String(t.line_url);
+  if(t.line_url&&safeHttp(t.line_url)) LINE_URL=safeHttp(t.line_url);
   if(t.bank_name!==undefined) BANK.name=String(t.bank_name);
   if(t.bank_account!==undefined) BANK.acct=String(t.bank_account);
   if(t.bank_holder!==undefined) BANK.holder=String(t.bank_holder);
@@ -465,10 +479,27 @@ function go(t){
   window.scrollTo(0,0);
 }
 
-// อัปเดตกล่องสถานะงานของลูกค้าบนหน้าแรก (ซ่อนเมื่อได้รับเครื่องแล้วหรือยกเลิก)
+function clearSavedJob(){
+  try{localStorage.removeItem("ahtao_job")}catch(e){}
+  $("heroSide").hidden=true;
+  $("heroSide").innerHTML="";
+  $("job").value=""; $("ph").value="";
+  $("result").innerHTML=""; $("err").textContent="";
+  $("clrjob").hidden=true;
+}
+$("clrjob").addEventListener("click",clearSavedJob);
+
+// อัปเดตกล่องสถานะงานของลูกค้าบนหน้าแรก (ซ่อนและล้างอัตโนมัติเมื่องานจบ)
 function updateHeroSide(me){
   var el=$("heroSide");
-  if(!me || me.status==="รับเครื่องแล้ว" || me.status==="ยกเลิก"){el.hidden=true;return}
+  if(!me || me.status==="รับเครื่องแล้ว" || me.status==="ยกเลิก"){
+    el.hidden=true;
+    if(me && (me.status==="รับเครื่องแล้ว" || me.status==="ยกเลิก")){
+      try{localStorage.removeItem("ahtao_job")}catch(e){}
+      $("clrjob").hidden=true;
+    }
+    return;
+  }
   var qText="", stepsHtml="";
   if(me.locked){
     qText="รอชำระมัดจำเพื่อยืนยันคิว";
@@ -485,8 +516,10 @@ function updateHeroSide(me){
       }).join("")+'</ul>';
     }
   }
-  el.innerHTML='<div class="hs-label"><span>งานซ่อมของคุณ</span><span>ดูรายละเอียด →</span></div><div class="hs-card"><div class="hs-head"><div class="hs-code">'+esc(me.job)+'</div><div class="hs-model">'+esc(me.model)+'</div></div><div class="hs-q">'+esc(qText)+'</div>'+stepsHtml+'</div>';
+  el.innerHTML='<div class="hs-label"><span>งานซ่อมของคุณ</span><span><button type="button" class="hs-clear" id="hsClr">ล้างรหัส</button> ดูรายละเอียด →</span></div><div class="hs-card"><div class="hs-head"><div class="hs-code">'+esc(me.job)+'</div><div class="hs-model">'+esc(me.model)+'</div></div><div class="hs-q">'+esc(qText)+'</div>'+stepsHtml+'</div>';
   el.hidden=false;
+  var cb=$("hsClr");
+  if(cb) cb.addEventListener("click",function(e){e.stopPropagation();clearSavedJob()});
 }
 $("heroSide").addEventListener("click",function(){go("repair")});
 $("heroSide").addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" ")go("repair")});
@@ -497,7 +530,14 @@ function showRepair(){
   if(!job||!p4) return;
   findJob(job,p4,function(me){
     if(!me){$("err").textContent="ไม่พบงานนี้ ตรวจเลขงานและเบอร์ 4 ตัวท้ายอีกครั้ง"; return}
-    try{localStorage.setItem("ahtao_job",JSON.stringify({j:job,p:p4}))}catch(e){}
+    var finished=me.status==="รับเครื่องแล้ว"||me.status==="ยกเลิก";
+    if($("remjob").checked && !finished){
+      try{localStorage.setItem("ahtao_job",JSON.stringify({j:job,p:p4}))}catch(e){}
+      $("clrjob").hidden=false;
+    } else {
+      try{localStorage.removeItem("ahtao_job")}catch(e){}
+      $("clrjob").hidden=true;
+    }
     updateHeroSide(me);
     if(me.locked){
       $("result").innerHTML='<div class="q" style="display:block;text-align:center"><p>รหัสงานของคุณ</p><div style="font-family:Mitr,Prompt,sans-serif;font-size:36px;line-height:1.15">'+esc(me.job)+'</div><p>รอชำระมัดจำเพื่อยืนยันคิว</p></div><div class="card"><h2>'+esc(me.model)+'</h2><div class="sub">'+esc(me.issue)+(me.appt?' · นัด '+esc(me.appt):'')+'</div><div class="hint">ร้านจะเปิดคิวและสถานะให้หลังตรวจสอบยอดมัดจำ ชำระแล้วรอสักครู่ จากนั้นกดดูสถานะอีกครั้ง</div></div>'+depositHTML(me.job,me.deposit,"s");
@@ -532,7 +572,7 @@ function shopList(){
   if(so==="desc") l.sort(function(a,b){return b.price-a.price});
   return l;
 }
-function rvItem(r){return '<div class="row" style="display:block"><span class="stars">'+"★".repeat(r.stars)+'</span> <strong>'+esc(r.name)+'</strong>'+(r.job?'<span class="verified">ลูกค้าซ่อมจริง</span>':'')+'<div>'+esc(r.text)+'</div></div>'}
+function rvItem(r){return '<div class="row" style="display:block"><span class="stars">'+"★".repeat(Math.min(5,Math.max(1,Number(r.stars)||5)))+'</span> <strong>'+esc(r.name)+'</strong>'+(r.job?'<span class="verified">ลูกค้าซ่อมจริง</span>':'')+'<div>'+esc(r.text)+'</div></div>'}
 function openNow(){
   var m=String(SHOP.hours).match(/(\d{1,2}):(\d{2})\s*[–-]\s*(\d{1,2}):(\d{2})/), el=$("openchip");
   if(!m){el.hidden=true;return}
@@ -547,8 +587,8 @@ function renderShop(){
     var st=Number(p.stock), tone=TONES[i%TONES.length], pic=imgUrl(p.image);
     var badge=st<=0?'<span class="tag out">หมดชั่วคราว</span>':st<=2?'<span class="tag low">เหลือ '+st+' เครื่อง</span>':'<span class="tag">พร้อมส่ง</span>';
     var link=st>0?'<a href="'+LINE_URL+'" target="_blank" rel="noopener">สนใจรุ่นนี้ ทักไลน์</a>':'';
-    return '<div class="item"><div class="thumb" style="background:'+(pic?'url('+encodeURI(pic)+') center/cover':'linear-gradient(170deg,'+tone[0]+','+tone[1]+')')+'"></div><div><h3>'+esc(p.model)+'</h3>'+(p.cond?'<span class="tag">'+esc(p.cond)+'</span>':'')+badge+'<div class="hint" style="margin-top:4px">'+esc(p.grade)+(p.warranty?' · '+esc(p.warranty):'')+'</div><span class="price">'+baht(p.price)+'</span>'+link+'</div></div>';
-  }).join("")||'<div class="hint">ไม่พบรุ่นที่ค้นหา</div>';
+    return '<div class="item"><div class="thumb" style="background:'+(pic?"url('"+encodeURI(pic)+"') center/cover":'linear-gradient(170deg,'+tone[0]+','+tone[1]+')')+'"></div><div><h3>'+esc(p.model)+'</h3>'+(p.cond?'<span class="tag">'+esc(p.cond)+'</span>':'')+badge+'<div class="hint" style="margin-top:4px">'+esc(p.grade||"")+(p.warranty?' · '+esc(p.warranty):'')+'</div><span class="price">'+baht(p.price)+'</span>'+link+'</div></div>';
+  }).join("")||'<div class="hint">ยังไม่มีรายการมือถือในขณะนี้</div>';
 }
 
 function render(){
@@ -556,12 +596,17 @@ function render(){
     var mn=Math.min.apply(null,p[1].filter(function(v){return v>0}));
     return '<div class="row"><span>'+esc(p[0])+'</span><span class="price">'+(isFinite(mn)?'เริ่ม '+mn.toLocaleString("th-TH")+' บาท':'ประเมินหลังตรวจเช็ก')+'</span></div>';
   }).join("");
-  var rs=DATA.reviews, avg=rs.reduce(function(a,r){return a+Number(r.stars)},0)/(rs.length||1);
-  $("revprev").innerHTML=rs.slice(0,2).map(rvItem).join("");
-  $("avg").innerHTML='<span class="stars">★★★★★</span> เฉลี่ย '+avg.toFixed(1)+' จาก '+rs.length+' รีวิว';
-  $("reviews").innerHTML=rs.map(function(r){
-    return '<div class="row" style="display:block"><span class="stars">'+"★".repeat(r.stars)+'</span> <strong>'+esc(r.name)+'</strong>'+(r.job?'<span class="verified">ลูกค้าซ่อมจริง</span>':'')+'<div>'+esc(r.text)+'</div></div>';
-  }).join("");
+  var rs=DATA.reviews;
+  if(!rs.length){
+    $("revprev").innerHTML='<div class="hint">ยังไม่มีรีวิวจากลูกค้า</div>';
+    $("avg").textContent="ยังไม่มีรีวิว";
+    $("reviews").innerHTML='<div class="hint">เป็นคนแรกที่รีวิวหลังซ่อมเสร็จได้เลยครับ</div>';
+  } else {
+    var avg=rs.reduce(function(a,r){return a+Number(r.stars)},0)/rs.length;
+    $("revprev").innerHTML=rs.slice(0,2).map(rvItem).join("");
+    $("avg").innerHTML='<span class="stars">★★★★★</span> เฉลี่ย '+avg.toFixed(1)+' จาก '+rs.length+' รีวิว';
+    $("reviews").innerHTML=rs.map(rvItem).join("");
+  }
   renderShop();
 }
 
@@ -576,14 +621,27 @@ $("starpick").addEventListener("click",function(e){var s=e.target.dataset.s;if(s
 setStars(5);
 function rvMsg(t,bad){var m=$("rvmsg");m.className=bad?"err":"hint";m.textContent=t}
 $("rvsend").addEventListener("click",function(){
-  var job=$("rvjob").value.trim().toUpperCase(), p4=$("rvph").value.trim(), name=$("rvname").value.trim(), text=$("rvtext").value.trim();
+  if($("rvhp").value) return;
+  try{
+    var lastRv=Number(localStorage.getItem("ts_last_rv")||0);
+    if(Date.now()-lastRv<RV_COOLDOWN_MS){
+      var w=Math.ceil((RV_COOLDOWN_MS-(Date.now()-lastRv))/1000);
+      return rvMsg("กรุณารอ "+w+" วินาทีก่อนส่งรีวิวอีกครั้ง",true);
+    }
+  }catch(e){}
+  var job=$("rvjob").value.trim().toUpperCase(), p4=$("rvph").value.trim(), name=$("rvname").value.trim(), text=$("rvtext").value.trim(), btn=$("rvsend");
   if(!name||!text) return rvMsg("กรอกชื่อและรีวิวให้ครบ",true);
+  btn.disabled=true; btn.textContent="กำลังส่ง...";
   findJob(job,p4,function(me){
-    if(!me) return rvMsg("ไม่พบงานนี้ ตรวจเลขงานและเบอร์ 4 ตัวท้ายอีกครั้ง",true);
-    if(STEPS.indexOf(me.status)<FINISHED) return rvMsg("รีวิวได้เมื่องานซ่อมเสร็จแล้ว",true);
+    if(!me){btn.disabled=false;btn.textContent="ส่งรีวิว";return rvMsg("ไม่พบงานนี้ ตรวจเลขงานและเบอร์ 4 ตัวท้ายอีกครั้ง",true)}
+    if(STEPS.indexOf(me.status)<FINISHED){btn.disabled=false;btn.textContent="ส่งรีวิว";return rvMsg("รีวิวได้เมื่องานซ่อมเสร็จแล้ว",true)}
     var rec={name:name,stars:rating,text:text,job:me.job,phone4:p4};
     function done(msg,bad){
-      if(!bad) ["rvname","rvjob","rvph","rvtext"].forEach(function(k){$(k).value=""});
+      btn.disabled=false; btn.textContent="ส่งรีวิว";
+      if(!bad){
+        try{localStorage.setItem("ts_last_rv",String(Date.now()))}catch(e){}
+        ["rvname","rvjob","rvph","rvtext"].forEach(function(k){$(k).value=""});
+      }
       rvMsg(msg,bad);
     }
     if(LIVE){
@@ -662,13 +720,17 @@ function wireDeposit(job,dep,sfx){
   if(q){ if(window.QRCode){try{new QRCode(q,{text:payPayload(BANK.qr,dep),width:200,height:200,correctLevel:QRCode.CorrectLevel.M})}catch(e){q.style.display="none"}} else q.style.display="none"; }
 }
 function showBooked(r){
+  try{localStorage.setItem("ts_last_bk",String(Date.now()))}catch(e){}
   var link=siteBase()+"?job="+encodeURIComponent(r.job)+"&p="+encodeURIComponent(r.phone4), dep=Number(r.deposit)||0;
   var h='<div class="q" style="display:block;text-align:center"><p>รหัสงานของคุณ</p><div style="font-family:Mitr,Prompt,sans-serif;font-size:42px;line-height:1.15">'+esc(r.job)+'</div><p>เบอร์ท้าย 4 ตัว: '+esc(r.phone4)+(r.locked?' · รอชำระมัดจำเพื่อยืนยันคิว':' · คิวที่ '+r.queue+(r.ahead>0?' (อีก '+r.ahead+' คิว)':''))+'</p></div>'
    +'<div style="text-align:center;margin:14px 0"><div id="bkqr" style="display:inline-block;background:#fff;padding:10px;border-radius:10px"></div><div class="hint">'+(r.locked?'แคปหน้าจอนี้เก็บไว้ ชำระมัดจำแล้วสแกน QR นี้เพื่อดูสถานะงาน':'แคปหน้าจอนี้เก็บไว้ หรือสแกน QR เพื่อเปิดสถานะงาน')+'</div></div>';
   if(dep>0) h+=depositHTML(r.job,dep,"b");
   h+='<button class="btn" id="bkgo" style="margin-top:0">ดูสถานะงานของฉัน</button>';
   $("bkform").hidden=true; $("bkdone").innerHTML=h; $("bkdone").hidden=false;
-  try{localStorage.setItem("ahtao_job",JSON.stringify({j:r.job,p:r.phone4}))}catch(e){}
+  if($("remjob").checked){
+    try{localStorage.setItem("ahtao_job",JSON.stringify({j:r.job,p:r.phone4}))}catch(e){}
+    $("clrjob").hidden=false;
+  }
   updateHeroSide({job:r.job,model:$("bkmodel").value.trim(),status:"จองคิว",ahead:r.ahead,locked:r.locked});
   if(window.QRCode){try{new QRCode($("bkqr"),{text:link,width:176,height:176,correctLevel:QRCode.CorrectLevel.M})}catch(e){$("bkqr").style.display="none"}} else {$("bkqr").style.display="none"}
   if(dep>0) wireDeposit(r.job,dep,"b");
@@ -676,9 +738,20 @@ function showBooked(r){
   window.scrollTo(0,0);
 }
 $("bkbtn").addEventListener("click",function(){
-  var n=$("bkname").value.trim(), ph=$("bkphone").value.replace(/\D/g,""), m=$("bkmodel").value.trim(), sel=picked("bkList"), d=$("bkdate").value, msg=$("bkmsg"), btn=$("bkbtn");
+  if($("bkhp").value) return; // กันบอต (Honeypot)
+  var msg=$("bkmsg"), btn=$("bkbtn");
+  if(Date.now()-PAGE_AT<3000){msg.textContent="กรุณาตรวจสอบข้อมูลแล้วกดใหม่อีกครั้ง";return}
+  try{
+    var lastBk=Number(localStorage.getItem("ts_last_bk")||0);
+    if(Date.now()-lastBk<BK_COOLDOWN_MS){
+      var w=Math.ceil((BK_COOLDOWN_MS-(Date.now()-lastBk))/1000);
+      msg.textContent="คุณเพิ่งจองคิวไปแล้ว กรุณารออีก "+w+" วินาที"; return;
+    }
+  }catch(e){}
+  var n=$("bkname").value.trim(), ph=$("bkphone").value.replace(/\D/g,""), m=$("bkmodel").value.trim(), sel=picked("bkList"), d=$("bkdate").value;
   if(!n||!m||ph.length<9||ph.length>10){msg.textContent="กรอกชื่อ เบอร์โทร (9–10 หลัก) และรุ่นมือถือให้ครบ";return}
   if(!sel.length){msg.textContent="เลือกอาการอย่างน้อย 1 ข้อ";return}
+  if(!$("bkagree").checked){msg.textContent="กรุณาติ๊กยินยอมการเก็บข้อมูลเพื่อใช้ติดต่อแจ้งสถานะงานซ่อม";return}
   msg.textContent="";
   var names=sel.map(function(i){return PRICES[i][0]});
   var rec={action:"booking",name:n,phone:ph,model:m,issues:names,date:d};
@@ -719,7 +792,7 @@ function renderContact(){
   $("statjobs").textContent=SHOP.jobs;
   if(SHOP.ann){$("ann").textContent=SHOP.ann;$("ann").hidden=false}
   buildChecks("eiList",est); est();
-  try{var sv=JSON.parse(localStorage.getItem("ahtao_job")||"null");if(sv){$("job").value=sv.j;$("ph").value=sv.p;showRepair()}}catch(e){}
+  try{var sv=JSON.parse(localStorage.getItem("ahtao_job")||"null");if(sv&&sv.j&&sv.p){$("job").value=sv.j;$("ph").value=sv.p;$("clrjob").hidden=false;showRepair()}}catch(e){}
   try{var qs=new URLSearchParams(location.search),dj=qs.get("job"),dp=qs.get("p");
     if(dj&&dp){$("job").value=dj;$("ph").value=dp;go("repair");showRepair();history.replaceState(null,"",location.pathname)}}catch(e){}
   $("c-hours").textContent=SHOP.hours; $("c-addr").textContent=SHOP.address;
