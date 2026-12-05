@@ -46,7 +46,7 @@ h1,h2,h3{font-family:"Mitr","Prompt",sans-serif;font-weight:500}
 .hero h1{position:relative;font-size:31px;line-height:1.2;margin:22px 0 8px;max-width:12em}
 .hero p{position:relative;margin:0 0 18px;opacity:.9;font-size:14px;max-width:22em}
 .cta{position:relative;display:flex;gap:10px}
-.cta button{padding:12px 16px;border-radius:10px;border:0;font:600 14px "Prompt",sans-serif}
+.cta button{padding:12px 16px;border-radius:10px;border:0;font:600 14px "Prompt",sans-serif;cursor:pointer}
 .cta .p{background:#fff;color:#2a0a6b}.cta .s{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.3)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:18px}
 .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 8px;text-align:center}
@@ -57,7 +57,7 @@ h1,h2,h3{font-family:"Mitr","Prompt",sans-serif;font-weight:500}
 label{display:block;font-size:13px;color:var(--mute);margin:12px 0 5px}
 input{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
 input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
-.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:10px;background:var(--brand);color:var(--on);font:600 16px "Prompt",sans-serif;text-align:center;text-decoration:none}
+.btn{display:block;width:100%;margin-top:16px;padding:15px;border:0;border-radius:10px;background:var(--brand);color:var(--on);font:600 16px "Prompt",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 .err{color:#e5484d;margin-top:10px;font-size:14px}
 
 /* queue result */
@@ -81,7 +81,7 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);
 
 /* shop */
 .chips{display:flex;gap:8px;margin-bottom:14px;overflow-x:auto}
-.chip{padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:500 14px "Prompt",sans-serif;white-space:nowrap}
+.chip{padding:8px 16px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--mute);font:500 14px "Prompt",sans-serif;white-space:nowrap;cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brandT);color:var(--on)}
 .item{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
 .thumb{width:78px;height:110px;flex:none;border-radius:10px;position:relative;box-shadow:inset 0 0 0 3px rgba(255,255,255,.7)}
@@ -94,11 +94,11 @@ input:focus,button:focus-visible,a:focus-visible{outline:2px solid var(--brand);
 
 /* reviews */
 .stars{color:#f5b301;letter-spacing:2px}
-.starpick{display:flex;gap:2px}.starpick button{border:0;background:none;font-size:32px;line-height:1;color:#f5b301;padding:2px}
+.starpick{display:flex;gap:2px}.starpick button{border:0;background:none;font-size:32px;line-height:1;color:#f5b301;padding:2px;cursor:pointer}
 textarea{width:100%;font:inherit;padding:14px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);resize:vertical}
 textarea:focus{outline:2px solid var(--brand);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.btn2{padding:13px;border:1.5px solid var(--brand);border-radius:10px;color:var(--brandT);font:600 15px "Prompt",sans-serif;text-align:center;text-decoration:none}
+.btn2{padding:13px;border:1.5px solid var(--brand);border-radius:10px;color:var(--brandT);font:600 15px "Prompt",sans-serif;text-align:center;text-decoration:none;cursor:pointer}
 .btn[hidden]{display:none}
 .chips2{position:relative;display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
 .two2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -107,7 +107,7 @@ textarea:focus{outline:2px solid var(--brand);outline-offset:2px}
 .opt span{display:block;margin-top:2px;font-size:13px;line-height:1.45;color:var(--mute)}
 .tiles .tile:last-child:nth-child(odd){grid-column:1/-1}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:14px}
-.tile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Prompt",sans-serif;text-align:left}
+.tile{display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px "Prompt",sans-serif;text-align:left;cursor:pointer}
 .tile svg{width:26px;height:26px;stroke:var(--brandT);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-bottom:2px}
 .tile small{font-weight:400;color:var(--mute);font-size:12px}
 .open{position:relative;display:inline-block;margin:0;padding:3px 12px;border-radius:99px;background:rgba(255,255,255,.18);font-size:12px}
@@ -115,7 +115,7 @@ textarea:focus{outline:2px solid var(--brand);outline-offset:2px}
 .how div{background:var(--bg2);border-radius:10px;padding:12px;font-size:14px;line-height:1.45}
 .how b{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--brand);color:var(--on);margin-bottom:6px;font-size:13px}
 .find{display:flex;gap:8px;margin-bottom:12px}.find input{flex:2}.find select{flex:1.3}
-.link{background:none;border:0;color:var(--brandT);font:600 14px "Prompt",sans-serif;padding:10px 0 0}
+.link{background:none;border:0;color:var(--brandT);font:600 14px "Prompt",sans-serif;padding:10px 0 0;cursor:pointer}
 .sec{font-size:13px;font-weight:600;color:var(--mute);margin:18px 2px 8px;letter-spacing:.3px}
 .logo{width:30px;height:30px;flex:none}
 .tag2{position:relative;font-size:12px;opacity:.78;margin:2px 0 0 38px}
@@ -131,14 +131,14 @@ summary{font-weight:500;cursor:pointer}details p{margin:8px 0 0;color:var(--mute
 .verified{display:inline-block;font-size:11px;padding:1px 8px;border-radius:99px;background:var(--bg2);color:var(--brandT);margin-left:6px}
 
 nav{position:fixed;left:0;right:0;bottom:0;display:flex;gap:4px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
-nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:0;border-radius:10px;background:none;color:var(--mute);font:500 12px "Prompt",sans-serif}
+nav button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0;border:0;border-radius:10px;background:none;color:var(--mute);font:500 12px "Prompt",sans-serif;cursor:pointer}
 nav svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-selected="true"]{color:var(--brandT);background:var(--bg2)}
 section[hidden]{display:none}
 footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
 @media (prefers-reduced-motion:reduce){.ring .v{transition:none}.steps li.now i{animation:none}}
 
-/* ===== v3: คมชัด ไม่ฟุ้ง + รองรับมือถือ/แท็บเล็ต/เดสก์ท็อป ===== */
+/* ===== v3: คมชัด ไม่ฟุ้ง + ปุ่มแท็กอาการ + ยืดหยุ่นทุกหน้าจอ ===== */
 .card,.tile,.stat,.item,.opt,.how div,.est,.ann,.q,details,.thumb{border-radius:8px}
 .hero{border-radius:10px;color:#DCEBFF;border:1px solid var(--line)}
 .btn,.btn2,input,select,textarea,.cta button,nav button,.chip{border-radius:6px}
@@ -152,40 +152,45 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:20px}
 .verified,.tag{border-radius:4px}
 .steps li.now i{background:var(--brand)}
 nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
-.chk{margin-top:2px}
-.ck{display:flex;gap:12px;align-items:center;padding:12px 14px;margin-bottom:8px;border:1.5px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer}
-.ck input{width:20px;height:20px;margin:0;padding:0;flex:none;accent-color:var(--brand)}
-.ck:has(input:checked){border-color:var(--brand);background:var(--bg2)}
+
+/* ปุ่มแท็กเลือกอาการ (Chip) */
+.chk{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.ck{display:inline-flex;align-items:center;margin:0;padding:8px 14px;border:1.5px solid var(--line);border-radius:99px;background:var(--bg);color:var(--ink);font-size:14px;cursor:pointer;user-select:none;transition:background .15s,border-color .15s}
+.ck input{display:none}
+.ck:has(input:checked){background:var(--brand);border-color:var(--brandT);color:var(--on);font-weight:600}
+
 .hero-side{display:none}
 #t-repair{max-width:640px;margin:0 auto}
 @media (min-width:720px){
-  main{max-width:1080px;padding:84px 24px 48px}
-  nav{top:0;bottom:auto;justify-content:center;gap:6px;padding:10px 24px;border-top:0;border-bottom:1px solid var(--line)}
+  main{max-width:1240px;width:min(94vw,1240px);padding:84px 0 48px}
+  nav{top:0;bottom:auto;justify-content:center;gap:8px;padding:10px 24px;border-top:0;border-bottom:1px solid var(--line)}
   nav button{flex:0 0 auto;flex-direction:row;gap:8px;padding:10px 18px;font-size:15px}
   nav button[aria-selected="true"]{background:var(--brand);color:var(--on)}
-  .tiles{grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+  .tiles{grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
   .tiles .tile:last-child:nth-child(odd){grid-column:auto}
-  .stats{gap:14px}.stat{padding:20px 12px}.stat strong{font-size:32px}.stat span{font-size:14px}
-  .hero{padding:34px 32px}.hero h1{font-size:44px}.hero p{font-size:17px}
-  .card{padding:22px}
-  #phones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .stats{gap:14px}.stat{padding:20px 12px}.stat strong{font-size:clamp(24px,2.5vw,34px)}.stat span{font-size:14px}
+  .hero{padding:clamp(24px,3vw,40px)}.hero h1{font-size:clamp(32px,3.6vw,48px)}.hero p{font-size:clamp(15px,1.4vw,18px)}
+  .card{padding:clamp(18px,2vw,26px)}
+  #phones{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
   .item{margin-bottom:0}
+  #t-repair{max-width:none}
   footer{margin-top:32px}
 }
 @media (min-width:960px){
-  .hero{display:grid;grid-template-columns:1.25fr .85fr;column-gap:40px;align-items:center}
+  .hero{display:grid;grid-template-columns:1.25fr .85fr;column-gap:clamp(24px,3.5vw,48px);align-items:center}
   .hero>*{grid-column:1}
   .hero .hero-side{display:block;grid-column:2;grid-row:1/span 6}
-  #t-home{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #t-home:not([hidden]),#t-fix:not([hidden]),#t-info:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;align-items:start}
   #t-home>*{margin-bottom:0}
   #t-home>.hero,#t-home>.stats,#t-home>.tiles{grid-column:1/-1}
-  #t-home>.stats{order:1}#t-home>.tiles{order:2}#t-home>#fastCard{order:3}#t-home>.howCard{order:4}#t-home>.revCard{order:5}#t-home>.two{order:6;grid-column:1/-1;max-width:420px;margin:0 auto}
-  #t-fix{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #t-home>.stats{order:1}#t-home>.tiles{order:2}#t-home>#fastCard{order:3}#t-home>.howCard{order:4}#t-home>.revCard{order:5}#t-home>.two{order:6;grid-column:1/-1;width:100%;max-width:420px;margin:0 auto}
   #t-fix>*{margin-bottom:0}
   #t-fix>#bookWrap{grid-column:2;grid-row:1/span 2}
   #t-fix>.estCard{grid-column:1}#t-fix>.priceCard{grid-column:1}
-  #bookWrap>.card{margin-bottom:16px}
-  #t-info{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+  #bookWrap>.card{margin-bottom:18px}
+  #t-repair:not([hidden]){display:grid;grid-template-columns:minmax(320px,420px) 1fr;gap:18px;align-items:start}
+  #t-repair>.mb{grid-column:1/-1;margin-bottom:0}
+  #t-repair>.card{margin-bottom:0}
   #t-info>*{margin-bottom:0}
   #t-info>.contactCard{order:1}#t-info>.faqCard{order:2}#t-info>.sec{order:3;grid-column:1/-1;margin:12px 2px 0}
   #t-info>.revFull{order:4}#t-info>.writeCard{order:5}
@@ -252,7 +257,7 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
     <div><b>2</b><span id="hg2">กรอกชื่อ เบอร์โทร และรุ่นมือถือ</span></div>
     <div><b>3</b><span id="hg3">กดจองคิว ระบบให้รหัสงานทันที แคปหน้าจอเก็บไว้</span></div>
     <div><b>4</b><span id="hg4">ถ้ามีมัดจำ สแกน QR จ่าย แล้วกดส่งสลิปทางไลน์ ร้านจะเปิดคิวให้</span></div></div></div>
-  <div class="card"><h2>จองคิวซ่อม</h2>
+  <div class="card" id="bkCard"><h2>จองคิวซ่อม</h2>
     <p class="sub">จองแล้วได้รหัสงานและ QR ทันที ใช้เช็กคิวและสถานะได้เลย</p>
     <div id="bkform">
       <label for="bkname">ชื่อ</label><input id="bkname" autocomplete="name" placeholder="เช่น คุณสมชาย">
@@ -325,14 +330,14 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 <script>
 // ===== ตั้งค่า =====
 var LINE_ID = "@965migqu";
-var LINE_URL = "https://lin.ee/tGyivE4"; // ลิงก์เพิ่มเพื่อนไลน์ร้าน// ไลน์ร้าน (แก้เป็นของจริง)
-var SHOP = {phone:"090-931-7485",hours:"ทุกวัน 07:00–20:00",address:"297 ม.1 หนองอานามัย ต.นนทรี อ.กบินทร์บุรี จ.ปราจีนบุรี 25110",map:"",jobs:"30+",ann:"ฟรีฟิล์มกระจกเมื่อเปลี่ยนจอทุกรุ่น"}; // map = ลิงก์ Google Maps ของร้าน
+var LINE_URL = "https://lin.ee/tGyivE4";
+var SHOP = {phone:"090-931-7485",hours:"ทุกวัน 07:00–20:00",address:"297 ม.1 หนองอานามัย ต.นนทรี อ.กบินทร์บุรี จ.ปราจีนบุรี 25110",map:"",jobs:"30+",ann:"ฟรีฟิล์มกระจกเมื่อเปลี่ยนจอทุกรุ่น"};
 var MIN_PER_JOB = 45;
-var STEPS = ["จองคิว","รับเครื่อง","ตรวจเช็ก","รออนุมัติราคา","รออะไหล่","กำลังซ่อม","ซ่อมเสร็จ","รับเครื่องแล้ว"];
-var FINISHED = 6; // ตั้งแต่ "ซ่อมเสร็จ" เป็นต้นไปไม่นับเป็นคิว
+// รายการสถานะงานซ่อม (เพิ่ม/ลด/แก้ได้ตรงนี้ หรือใส่คีย์ status_steps ในแท็บ Settings คั่นด้วยเครื่องหมายจุลภาค ,)
+var STEPS = ["จองคิว","รับเครื่อง","ตรวจเช็ก","รออนุมัติราคา","มัดจำก่อน","รออะไหล่","กำลังซ่อม","ซ่อมเสร็จ","รับเครื่องแล้ว"];
+var FINISHED = STEPS.indexOf("ซ่อมเสร็จ");
 var TONES = [["#ff8ac4","#3b0f8f"],["#b78bff","#1d0b52"],["#ffb86b","#7a1fa8"],["#7de3c0","#0b3b52"]];
-// ตารางราคากลาง: [งาน, [iPhone, Samsung, ยี่ห้ออื่น], เวลา] ใช้ร่วมกันทั้งตารางราคาและตัวประเมิน
-var PRICES = [["เปลี่ยนแบตเตอรี่",[990,790,590],"ภายใน 1 ชั่วโมง",0],["เปลี่ยนจอ",[3200,2500,1500],"2–3 ชั่วโมง ถ้ามีอะไหล่ · 2–4 วัน ถ้ารออะไหล่",500],["เปลี่ยนพอร์ตชาร์จ",[750,650,450],"1–2 ชั่วโมง",0],["ลงซอฟต์แวร์/กู้ข้อมูล",[300,300,300],"ภายในวัน",0],["เปลี่ยนกล้อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["เปลี่ยนลำโพง/ไมค์",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ตกน้ำ/ล้างเครื่อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ปุ่มกดเสีย (เปิดปิด/เพิ่มลดเสียง)",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0]]; // [งาน,[iPhone,Samsung,อื่นๆ],เวลา,มัดจำ]
+var PRICES = [["เปลี่ยนแบตเตอรี่",[990,790,590],"ภายใน 1 ชั่วโมง",0],["เปลี่ยนจอ",[3200,2500,1500],"2–3 ชั่วโมง ถ้ามีอะไหล่ · 2–4 วัน ถ้ารออะไหล่",500],["เปลี่ยนพอร์ตชาร์จ",[750,650,450],"1–2 ชั่วโมง",0],["ลงซอฟต์แวร์/กู้ข้อมูล",[300,300,300],"ภายในวัน",0],["เปลี่ยนกล้อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["เปลี่ยนลำโพง/ไมค์",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ตกน้ำ/ล้างเครื่อง",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0],["ปุ่มกดเสีย (เปิดปิด/เพิ่มลดเสียง)",[0,0,0],"ร้านแจ้งหลังตรวจเช็ก",0]];
 
 var DATA = {
   repairs:[
@@ -359,19 +364,19 @@ var DATA = {
 var $ = function(id){return document.getElementById(id)};
 function baht(n){return Number(n).toLocaleString("th-TH")+" บาท"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
-var API_URL = "https://script.google.com/macros/s/AKfycbwwGJ0-RZh7qik-QV6gvxsgYu99VxZo7QXDyLT_xm_vR59JeDsO3cgnKIrDASzNM-fuCg/exec"; // ใส่ URL ของ Apps Script Web App (ลงท้าย /exec) ถ้าเว้นว่างจะแสดงข้อมูลตัวอย่าง
+var API_URL = "https://script.google.com/macros/s/AKfycbwwGJ0-RZh7qik-QV6gvxsgYu99VxZo7QXDyLT_xm_vR59JeDsO3cgnKIrDASzNM-fuCg/exec";
 var LIVE = !!API_URL;
 var WAR = "7–15";
 var BANK = {name:"ธนาคารกสิกรไทย (K PLUS)",acct:"196-1-93383-4",holder:"ธนพร เจิมเฟื่องฟู",wallet:"080-017-2584",qr:"00020101021129390016A000000677010111031500466600949860553037645802TH630427F9",note:"ส่งสลิปทางไลน์เพื่อยืนยันคิว"};
 var SITE_URL = "";
 var SHOP_NAME = "TS Shop";
-var COPY = {};   // ข้อความจากแท็บ Settings (เว้นว่าง = ใช้ข้อความมาตรฐานในหน้า)
-var BUF = 25;    // % ส่วนต่างราคาสูงสุดของตัวประเมิน
-var LOCK = true; // งานมัดจำ: เปิดสถานะหลังชำระแล้วเท่านั้น
-var MULTI = 0;      // ส่วนลด % เมื่อเลือกหลายอาการ
-var DEPRULE = "max"; // คิดมัดจำหลายอาการ: max หรือ sum
-var QCOUNT = null; // จำนวนคิวที่รอ (มาจาก API)
-var SHOW_SHOP = false; // เปิดแท็บ "มือถือ" ได้ด้วย Settings → show_shop = TRUE
+var COPY = {};
+var BUF = 25;
+var LOCK = true;
+var MULTI = 0;
+var DEPRULE = "max";
+var QCOUNT = null;
+var SHOW_SHOP = false;
 var FAQ = [
   {question:"ดูคิวซ่อมอย่างไร",answer:"ใส่เลขงานบนใบรับเครื่องและเบอร์โทร 4 ตัวท้าย ระบบจะนับเฉพาะงานที่ยังไม่เสร็จและอยู่ก่อนคิวของคุณ"},
   {question:"ซ่อมนานแค่ไหน",answer:"เปลี่ยนจอแบบด่วนถ้ามีอะไหล่ใช้เวลา 2–3 ชั่วโมง และตรวจเช็กเครื่องก่อนส่งมอบ ถ้าไม่มีอะไหล่รอ 2–4 วันตามกำหนดของมาส่ง ระหว่างนั้นสถานะจะขึ้นว่า “รออะไหล่”"},
@@ -417,6 +422,11 @@ function applyData(d){
   if(t.deposit_rule!==undefined&&String(t.deposit_rule).trim()!=="") DEPRULE=String(t.deposit_rule).toLowerCase();
   if(t.price_buffer_pct!==undefined&&t.price_buffer_pct!=="") BUF=Number(t.price_buffer_pct)||0;
   if(t.lock_until_paid!==undefined) LOCK=String(t.lock_until_paid).toUpperCase()!=="FALSE";
+  if(t.status_steps&&String(t.status_steps).trim()!==""){
+    STEPS=String(t.status_steps).split(",").map(function(s){return s.trim()}).filter(Boolean);
+    var fi=STEPS.indexOf("ซ่อมเสร็จ");
+    FINISHED=fi>-1?fi:Math.max(0,STEPS.length-2);
+  }
   ["hero_title","hero_sub","stat1_label","stat2_value","stat2_label","stat3_label","fast_show","fast_title","fast_a_time","fast_a_desc","fast_b_time","fast_b_desc","fast_note","step1","step2","step3","step4","guide1","guide2","guide3","guide4","guide_check"].forEach(function(k){
     if(t[k]!==undefined&&String(t[k]).trim()!=="") COPY[k]=String(t[k]);
   });
@@ -499,7 +509,10 @@ function renderShop(){
 }
 
 function render(){
-  $("prices").innerHTML=PRICES.map(function(p){return '<div class="row"><span>'+p[0]+'</span><span class="price">เริ่ม '+Math.min.apply(null,p[1]).toLocaleString("th-TH")+' บาท</span></div>'}).join("");
+  $("prices").innerHTML=PRICES.map(function(p){
+    var mn=Math.min.apply(null,p[1].filter(function(v){return v>0}));
+    return '<div class="row"><span>'+esc(p[0])+'</span><span class="price">'+(isFinite(mn)?'เริ่ม '+mn.toLocaleString("th-TH")+' บาท':'ประเมินหลังตรวจเช็ก')+'</span></div>';
+  }).join("");
   var rs=DATA.reviews, avg=rs.reduce(function(a,r){return a+Number(r.stars)},0)/(rs.length||1);
   $("revprev").innerHTML=rs.slice(0,2).map(rvItem).join("");
   $("avg").innerHTML='<span class="stars">★★★★★</span> เฉลี่ย '+avg.toFixed(1)+' จาก '+rs.length+' รีวิว';
@@ -553,7 +566,12 @@ function est(){
   if(ask.length) h+='<div class="hint">ร้านประเมินหลังตรวจเช็ก (ยังไม่รวมในราคา): '+ask.join(", ")+'</div>';
   if(times.length) h+='<div class="hint">เวลาโดยประมาณ — '+times.join(" · ")+'</div>';
   var dp=depositFor(sel); if(dp>0) h+='<div class="hint">ต้องมัดจำตอนจอง '+baht(dp)+'</div>';
-  el.innerHTML=h+'<div class="hint">ราคาจริงแจ้งหลังตรวจเช็ก</div>';
+  el.innerHTML=h+'<div class="hint">ราคาจริงแจ้งหลังตรวจเช็ก</div><button type="button" class="btn2" id="syncBk" style="width:100%;margin-top:12px;background:transparent">จองคิวตามอาการที่เลือก →</button>';
+  $("syncBk").addEventListener("click",function(){
+    document.querySelectorAll("#bkList input").forEach(function(inp){inp.checked=sel.indexOf(Number(inp.value))>-1});
+    updateDep();
+    $("bkCard").scrollIntoView({behavior:"smooth",block:"start"});
+  });
 }
 $("eb").addEventListener("change",est);
 $("q").addEventListener("input",renderShop);$("sortby").addEventListener("change",renderShop);
@@ -561,7 +579,6 @@ function siteBase(){return (SITE_URL&&!/YOUR-SITE/i.test(SITE_URL))?SITE_URL.rep
 function bankOk(){return BANK.acct&&!/x{3,}/i.test(BANK.acct)}
 function walletOk(){return BANK.wallet&&!/x{3,}/i.test(BANK.wallet)}
 function crc16(s){var c=0xFFFF;for(var i=0;i<s.length;i++){c^=s.charCodeAt(i)<<8;for(var j=0;j<8;j++)c=(c&0x8000)?((c<<1)^0x1021):(c<<1);c&=0xFFFF}return("0000"+c.toString(16).toUpperCase()).slice(-4)}
-// ดัดแปลง QR พร้อมเพย์แบบไม่ระบุยอด ให้ใส่ยอดมัดจำ แล้วคำนวณ CRC ใหม่
 function payPayload(base,amt){
   var t=[],i=0,out=[];
   while(i<base.length){var len=parseInt(base.substr(i+2,2),10);t.push([base.substr(i,2),base.substr(i+4,len)]);i+=4+len}
