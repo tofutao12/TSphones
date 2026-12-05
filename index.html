@@ -6,22 +6,22 @@
 <title>TS Shop – รับซ่อมมือถือ เช็กคิวออนไลน์</title>
 <meta name="description" content="TS Shop ร้านซ่อมมือถือ กบินทร์บุรี แถวหนองอนามัย ปากซอย 3 เช็กคิวซ่อมออนไลน์ได้">
 <meta name="theme-color" content="#060D20">
-<link rel="canonical" href="https://ts-shop.pages.dev/">
+<link rel="canonical" href="https://tsphones8.pages.dev/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TS Shop">
 <meta property="og:locale" content="th_TH">
 <meta property="og:title" content="TS Shop – รับซ่อมมือถือ กบินทร์บุรี">
 <meta property="og:description" content="หนองอนามัย ปากซอย 3 · เช็กคิวซ่อมออนไลน์ได้ ไม่ต้องโทรถาม">
-<meta property="og:url" content="https://ts-shop.pages.dev/">
-<meta property="og:image" content="https://ts-shop.pages.dev/og-image.png?v=2">
-<meta property="og:image:secure_url" content="https://ts-shop.pages.dev/og-image.png?v=2">
+<meta property="og:url" content="https://tsphones8.pages.dev/">
+<meta property="og:image" content="https://tsphones8.pages.dev/og-image.png?v=3">
+<meta property="og:image:secure_url" content="https://tsphones8.pages.dev/og-image.png?v=3">
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="TS Shop – รับซ่อมมือถือ กบินทร์บุรี">
 <meta name="twitter:description" content="แถวหนองอนามัย ปากซอย 3 · เช็กคิวซ่อมออนไลน์ได้ ไม่ต้องโทรถาม">
-<meta name="twitter:image" content="https://ts-shop.pages.dev/og-image.png?v=2">
+<meta name="twitter:image" content="https://tsphones8.pages.dev/og-image.png?v=3">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
@@ -586,7 +586,9 @@ function renderShop(){
   $("phones").innerHTML=shopList().map(function(p,i){
     var st=Number(p.stock), tone=TONES[i%TONES.length], pic=imgUrl(p.image);
     var badge=st<=0?'<span class="tag out">หมดชั่วคราว</span>':st<=2?'<span class="tag low">เหลือ '+st+' เครื่อง</span>':'<span class="tag">พร้อมส่ง</span>';
-    var link=st>0?'<a href="'+LINE_URL+'" target="_blank" rel="noopener">สนใจรุ่นนี้ ทักไลน์</a>':'';
+    var msg="สวัสดีครับ สนใจ "+String(p.model).trim()+(p.cond?" ("+String(p.cond).trim()+")":"")+" ราคา "+baht(p.price)+" ยังมีของไหมครับ?";
+    var lineHref=LINE_ID?("https://line.me/R/oaMessage/"+encodeURI(LINE_ID)+"/?"+encodeURIComponent(msg)):LINE_URL;
+    var link=st>0?'<a href="'+lineHref+'" target="_blank" rel="noopener">สนใจรุ่นนี้ ทักไลน์</a>':'';
     return '<div class="item"><div class="thumb" style="background:'+(pic?"url('"+encodeURI(pic)+"') center/cover":'linear-gradient(170deg,'+tone[0]+','+tone[1]+')')+'"></div><div><h3>'+esc(p.model)+'</h3>'+(p.cond?'<span class="tag">'+esc(p.cond)+'</span>':'')+badge+'<div class="hint" style="margin-top:4px">'+esc(p.grade||"")+(p.warranty?' · '+esc(p.warranty):'')+'</div><span class="price">'+baht(p.price)+'</span>'+link+'</div></div>';
   }).join("")||'<div class="hint">ยังไม่มีรายการมือถือในขณะนี้</div>';
 }
