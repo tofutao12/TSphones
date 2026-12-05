@@ -159,7 +159,7 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 .ck input{display:none}
 .ck:has(input:checked){background:var(--brand);border-color:var(--brandT);color:var(--on);font-weight:600}
 
-/* กล่องสถานะงานของลูกค้า (กะทัดรัด พอดีทั้งมือถือและคอม) */
+/* กล่องสถานะงานของลูกค้า */
 .hero-side{margin-top:16px;cursor:pointer;width:100%}
 .hero-side[hidden]{display:none !important}
 .hs-label{font-size:12px;color:#8FA3C7;margin-bottom:6px;letter-spacing:.2px;display:flex;justify-content:space-between;align-items:center}
@@ -193,8 +193,8 @@ nav{background:var(--card);backdrop-filter:none;-webkit-backdrop-filter:none}
 }
 @media (min-width:960px){
   .hero:has(.hero-side:not([hidden])){display:grid;grid-template-columns:1fr minmax(260px,330px);column-gap:clamp(24px,3.5vw,44px);align-items:center}
-  .hero:has(.hero-side:not([hidden]))>*{grid-column:1}
-  .hero .hero-side{margin-top:0;grid-column:2;grid-row:1/span 6;align-self:center}
+  .hero:has(.hero-side:not([hidden]))>:not(.hero-side){grid-column:1}
+  .hero:has(.hero-side:not([hidden]))>.hero-side{margin-top:0;grid-column:2;grid-row:1/span 6;align-self:center}
   .hs-steps{display:block}
   .hs-steps li{padding:3px 0;font-size:13.5px}
   #t-home:not([hidden]),#t-fix:not([hidden]),#t-info:not([hidden]){display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:18px;align-items:start}
@@ -371,6 +371,13 @@ var DATA = {
 var $ = function(id){return document.getElementById(id)};
 function baht(n){return Number(n).toLocaleString("th-TH")+" บาท"}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+// แปลงลิงก์ Google Drive เป็นลิงก์รูปตรงอัตโนมัติ
+function imgUrl(u){
+  u=String(u||"").trim();
+  if(!u) return "";
+  var m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?id=)([a-zA-Z0-9_-]+)/);
+  return m?"https://lh3.googleusercontent.com/d/"+m[1]:u;
+}
 var API_URL = "https://script.google.com/macros/s/AKfycbwwGJ0-RZh7qik-QV6gvxsgYu99VxZo7QXDyLT_xm_vR59JeDsO3cgnKIrDASzNM-fuCg/exec";
 var LIVE = !!API_URL;
 var WAR = "7–15";
@@ -406,7 +413,7 @@ function findJob(job,p4,cb){
 }
 function applyData(d){
   if(!d) return;
-  if(d.phones) DATA.phones=d.phones;
+  if(d.phones) DATA.phones=d.phones.filter(function(p){return p&&String(p.model||"").trim()!==""});
   if(d.reviews) DATA.reviews=d.reviews;
   var t=d.settings||{};
   if(t.phone) SHOP.phone=String(t.phone);
@@ -518,7 +525,7 @@ function showRepair(){
 var filter="ทั้งหมด";
 function shopList(){
   var q=($("q").value||"").trim().toLowerCase(), so=$("sortby").value;
-  var l=DATA.phones.filter(function(p){return (filter==="ทั้งหมด"||p.cond===filter)&&(!q||String(p.model).toLowerCase().indexOf(q)>-1)});
+  var l=DATA.phones.filter(function(p){return p&&String(p.model||"").trim()!==""&&(filter==="ทั้งหมด"||p.cond===filter)&&(!q||String(p.model).toLowerCase().indexOf(q)>-1)});
   if(so==="asc") l.sort(function(a,b){return a.price-b.price});
   if(so==="desc") l.sort(function(a,b){return b.price-a.price});
   return l;
@@ -535,10 +542,10 @@ function openNow(){
 function renderShop(){
   $("chips").innerHTML=["ทั้งหมด","มือหนึ่ง","มือสอง"].map(function(c){return '<button class="chip" data-f="'+c+'" aria-pressed="'+(c===filter)+'">'+c+'</button>'}).join("");
   $("phones").innerHTML=shopList().map(function(p,i){
-    var st=Number(p.stock), tone=TONES[i%TONES.length];
+    var st=Number(p.stock), tone=TONES[i%TONES.length], pic=imgUrl(p.image);
     var badge=st<=0?'<span class="tag out">หมดชั่วคราว</span>':st<=2?'<span class="tag low">เหลือ '+st+' เครื่อง</span>':'<span class="tag">พร้อมส่ง</span>';
     var link=st>0?'<a href="'+LINE_URL+'" target="_blank" rel="noopener">สนใจรุ่นนี้ ทักไลน์</a>':'';
-    return '<div class="item"><div class="thumb" style="background:'+(p.image?'url('+encodeURI(p.image)+') center/cover':'linear-gradient(170deg,'+tone[0]+','+tone[1]+')')+'"></div><div><h3>'+esc(p.model)+'</h3><span class="tag">'+esc(p.cond)+'</span>'+badge+'<div class="hint" style="margin-top:4px">'+esc(p.grade)+' · '+esc(p.warranty)+'</div><span class="price">'+baht(p.price)+'</span>'+link+'</div></div>';
+    return '<div class="item"><div class="thumb" style="background:'+(pic?'url('+encodeURI(pic)+') center/cover':'linear-gradient(170deg,'+tone[0]+','+tone[1]+')')+'"></div><div><h3>'+esc(p.model)+'</h3>'+(p.cond?'<span class="tag">'+esc(p.cond)+'</span>':'')+badge+'<div class="hint" style="margin-top:4px">'+esc(p.grade)+(p.warranty?' · '+esc(p.warranty):'')+'</div><span class="price">'+baht(p.price)+'</span>'+link+'</div></div>';
   }).join("")||'<div class="hint">ไม่พบรุ่นที่ค้นหา</div>';
 }
 
